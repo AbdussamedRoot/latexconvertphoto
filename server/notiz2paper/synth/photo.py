@@ -86,7 +86,6 @@ def sheet_homography(sheet_wh: tuple[int, int], eff: PhotoEffects, rng: np.rando
     """Homographie flaches Blatt -> Foto (Größe, Lage, Drehung, Perspektive)."""
     W, H = sheet_wh
     PW, PH = eff.photo_size
-    s = eff.sheet_scale * min(PH / H, PW / W * (H / W) / (H / W))
     s = min(eff.sheet_scale * PH / H, 0.97 * PW / W)
     cx = PW / 2 + eff.offset[0] * PW
     cy = PH / 2 + eff.offset[1] * PH

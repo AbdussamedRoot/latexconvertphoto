@@ -46,7 +46,8 @@ def ink_map(norm_small: np.ndarray, ppm: float, *, thr: int = 60) -> np.ndarray:
         bw = st[:, cv2.CC_STAT_WIDTH].astype(np.float64)
         bh = st[:, cv2.CC_STAT_HEIGHT].astype(np.float64)
         length = np.maximum(bw, bh)
-        big = (area > (8 * ppm) ** 2) & (area > 0.25 * bw * bh)
+        big = ((area > (8 * ppm) ** 2) & (area > 0.25 * bw * bh)) | ((area > (2.5 * ppm) ** 2) & (area > 0.5 * bw * bh))
+        big |= area < max(3.0, 0.3 * ppm * ppm)          # Perforation, Staub
         thin_long = (length >= 10.0 * ppm) & (area / np.maximum(length, 1) <= 0.9 * ppm)
         drop = big | thin_long
         drop[0] = False

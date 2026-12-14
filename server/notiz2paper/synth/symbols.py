@@ -435,7 +435,7 @@ def select_expressions(mw_dir: Path, max_count: int = 260, seed: int = 7,
             lm = layout_metrics(lab)
         except Exception:
             continue
-        strokes, w, h, _ = _prepare_strokes(raw, eps=0.0025)
+        strokes, w, h, _ = _prepare_strokes(raw, eps=0.0009)
         if h <= 0 or w <= 0:
             continue
         # Konsistenz Ink <-> Layout: Seitenverhältnis darf nicht völlig abweichen

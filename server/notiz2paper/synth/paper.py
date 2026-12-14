@@ -242,3 +242,32 @@ def _heft_fold(img: np.ndarray, s: float, rng: np.random.Generator, info: dict) 
         # Schatten rechts der Klammer
         img[y0:y1, xb:xb + int(0.8 * s)] *= 0.8
     info["falz_breite_px"] = width
+
+
+def make_paper_patch(kind: str, width: int, height: int, px_per_mm: float, rng: np.random.Generator,
+                     baseline: Optional[float] = None) -> np.ndarray:
+    """Kleines Papierstück (float32 BGR) mit Karo/Linien; eine Linie liegt ggf. auf ``baseline``."""
+    W, H = int(width), int(height)
+    pc = (int(rng.integers(232, 248)), int(rng.integers(236, 250)), int(rng.integers(240, 252)))
+    img = np.empty((H, W, 3), np.float32)
+    img[:] = pc
+    img *= paper_texture(H, W, rng)[..., None]
+    s = float(px_per_mm)
+    lw = rng.uniform(0.10, 0.18) * s
+    strength = rng.uniform(0.45, 0.7)
+    if kind == "kariert":
+        pitch = 5.0 * s
+        gc = (int(rng.integers(185, 215)), int(rng.integers(160, 185)), int(rng.integers(120, 150)))
+        y0 = (baseline if baseline is not None else rng.uniform(0, pitch)) % pitch
+        for y in np.arange(y0, H, pitch):
+            _draw_hline(img, float(y), 0, W, lw, strength, gc)
+        for x in np.arange(rng.uniform(0, pitch), W, pitch):
+            _draw_vline(img, float(x), 0, H, lw, strength, gc)
+    elif kind == "liniert":
+        pitch = rng.uniform(8.0, 9.0) * s
+        g = int(rng.integers(125, 165))
+        gc = (g + 20, g + 6, g)
+        y0 = (baseline if baseline is not None else rng.uniform(0, pitch)) % pitch
+        for y in np.arange(y0, H, pitch):
+            _draw_hline(img, float(y), 0, W, lw, strength, gc)
+    return img
