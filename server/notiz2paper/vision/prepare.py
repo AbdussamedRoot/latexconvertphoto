@@ -128,10 +128,25 @@ def prepare_page(img_or_path, *, detect_page: bool = True, max_side: int = 4000)
     ppm_prev = max(ph, pw) / A4_MM[1] if page_found else max(1.0, min(ph, pw) / A4_MM[0])
     bgp = estimate_background(preview, ppm_prev)
     ng = cv2.cvtColor(divide_background(preview, bgp), cv2.COLOR_BGR2GRAY)
-    ink_p = ori.ink_map(ng, ppm_prev)
-    direction, _ratio = ori.text_direction(ink_p)
     hv, vv, fa, _, _ = line_structure(ng, pw, ppm_prev)
     from .paper import _has_lines
+    ng_ink = ng
+    if _has_lines(hv) or _has_lines(vv):
+        # Raster auch in der Vorschau entfernen, damit blasse Schrift (Bleistift) erfasst wird
+        nb_prev = divide_background(preview, bgp)
+        gpp = GridParams(kind="kariert" if (_has_lines(hv) and _has_lines(vv)) else "liniert",
+                         h_positions=[y / fa for y in hv.positions] if _has_lines(hv) else [],
+                         v_positions=[x / fa for x in vv.positions] if _has_lines(vv) else [],
+                         h_period=(hv.period / fa if hv.period else None),
+                         v_period=(vv.period / fa if vv.period else None),
+                         line_width=1.5, ppm=ppm_prev, noise=paper_noise(ng))
+        if not _has_lines(hv):   # nur senkrechte Linien: als waagrechte behandeln (transponiert)
+            gpp.kind = "kariert"
+        rem = remove_grid(nb_prev, ng, gpp)
+        ng_ink = ng.copy()
+        ng_ink[rem > 0] = 255
+    ink_p = ori.ink_map(ng_ink, ppm_prev)
+    direction, _ratio = ori.text_direction(ink_p)
     if direction is None and _has_lines(hv) != _has_lines(vv):
         direction = "h" if _has_lines(hv) else "v"
     k0 = 1 if direction == "v" else 0
@@ -207,7 +222,10 @@ def prepare_page(img_or_path, *, detect_page: bool = True, max_side: int = 4000)
             m2 = np.zeros_like(valid)
             cv2.fillPoly(m2, [np.round(img_poly).astype(np.int32)], 255)
             valid &= m2
-        valid = cv2.erode(valid, cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3)))
+        # Blattkante/Tischreste: Rand von ~1 mm (Blatt gefunden) bzw. ~0.5 mm ausblenden
+        er = 2 * max(1, int(round((1.2 if page_found else 0.5) * max(out_h, out_w) / A4_MM[1]))) + 1
+        valid = cv2.erode(valid, cv2.getStructuringElement(cv2.MORPH_RECT, (er, er)),
+                          borderType=cv2.BORDER_CONSTANT, borderValue=0)
 
     return _finish(original, rectified, homography, page_found, valid, skew, src_path,
                    page_w=(out_w if k % 2 == 0 else out_h), page_h=(out_h if k % 2 == 0 else out_w),
@@ -243,7 +261,8 @@ def _finish(original, rectified, homography, page_found, valid, skew, src_path, 
     left_cut = 0
     perf = None
     if holes:
-        left_cut = int(max(cx + r for cx, cy, r in holes) + 2.5 * ppm)
+        # Lochrand: bis 6 mm rechts der Löcher (Perforation liegt typischerweise dort)
+        left_cut = int(max(cx + r for cx, cy, r in holes) + 6.0 * ppm)
         perf = find_perforation(Rv, fa, ppm, "left")
         if perf is not None and perf < 30 * ppm:
             left_cut = int(max(left_cut, perf + 1.5 * ppm))
@@ -270,6 +289,7 @@ def _finish(original, rectified, homography, page_found, valid, skew, src_path, 
                       has_margin_line=bool(margin_x), has_punch_holes=bool(holes), left_cut_px=int(left_cut))
     paper.__dict__["_vision"] = dict(margin_x=[float(x) for x in margin_x], margin_red=bool(margin_red),
                                      holes=holes, perforation_x=perf, line_width=lw, noise=noise, ppm=ppm,
+                                     h_positions=list(gp.h_positions), v_positions=list(gp.v_positions),
                                      h_period=gp.h_period, v_period=gp.v_period, contrast=(lo, hi),
                                      native_scale=float(native_scale))
     native_ppm = ppm * native_scale if native_scale > 0 else ppm

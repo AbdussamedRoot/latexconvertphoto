@@ -16,8 +16,8 @@ import math
 import cv2
 import numpy as np
 
-#: Profilschärfe-Verhältnis, ab dem die Textrichtung als eindeutig gilt.
-TEXT_DIR_RATIO = 1.25
+#: Mindestdifferenz der Leeranteile (quer minus längs), ab der die Textrichtung eindeutig ist.
+TEXT_DIR_MARGIN = 0.12
 #: Evidenzschwelle für 180°-Drehung (negativ = steht auf dem Kopf).
 FLIP_EVIDENCE = -0.20
 
@@ -40,11 +40,11 @@ def _zero_border(m: np.ndarray, ppm: float, mm: float = 3.0) -> np.ndarray:
     return m
 
 
-def ink_map(norm_small: np.ndarray, ppm: float, *, thr: int = 60) -> np.ndarray:
+def ink_map(norm_small: np.ndarray, ppm: float, *, thr: int = 60, allow_low: bool = True) -> np.ndarray:
     """Binärkarte der Tinte ohne lange gerade Linien (Raster, Randlinie, Unterstreichungen)."""
     dark = cv2.subtract(np.full_like(norm_small, 255), norm_small)
     m = _zero_border((dark > thr).astype(np.uint8), ppm)
-    if m.mean() < 0.004:      # blasse Schrift (Bleistift): Schwelle senken
+    if allow_low and m.mean() < 0.004:      # blasse Schrift (Bleistift) auf Blanko: Schwelle senken
         m = _zero_border((dark > max(25, thr // 2)).astype(np.uint8), ppm)
     L = max(9, int(round(9.0 * ppm)))
     lh = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (L, 1)))
@@ -121,20 +121,41 @@ def estimate_skew(thin_map: np.ndarray, ink: np.ndarray, has_grid: bool, max_deg
     return a, conf
 
 
+def _empty_fraction(xs, ys, angle_deg: float, bin_px: float) -> float:
+    """Anteil (fast) leerer Bins des Projektionsprofils innerhalb des belegten Bereichs."""
+    a = math.radians(angle_deg)
+    t = ys * math.cos(a) - xs * math.sin(a)
+    lo, hi = np.percentile(t, 1), np.percentile(t, 99)
+    t = t[(t >= lo) & (t <= hi)]
+    if t.size < 50:
+        return 0.0
+    c = np.bincount(((t - lo) / bin_px).astype(np.int64)).astype(np.float64)
+    if c.size < 4:
+        return 0.0
+    c = np.convolve(c, np.ones(3) / 3.0, mode="same")
+    return float(np.mean(c <= 0.03 * c.max()))
+
+
 def text_direction(ink: np.ndarray) -> tuple[str | None, float]:
-    """'h' (Zeilen waagrecht), 'v' (senkrecht) oder None bei Unklarheit; plus Verhältnis."""
+    """'h' (Zeilen waagrecht), 'v' (senkrecht) oder None bei Unklarheit.
+
+    Kriterium: Zeilenzwischenräume erzeugen leere Bereiche im Profil *quer* zur
+    Schreibrichtung; entlang der Schreibrichtung gibt es nur kurze Wortlücken.
+    Rückgabe zusätzlich die Differenz der Leeranteile (h - v).
+    """
     if int(ink.sum()) < 300:
-        return None, 1.0
-    _, sh, _ = best_angle(ink, 0.0, 12.0, 2.0)
-    _, sv, _ = best_angle(ink, 90.0, 12.0, 2.0)
-    if sh <= 0 or sv <= 0:
-        return None, 1.0
-    r = sh / sv
-    if r >= TEXT_DIR_RATIO:
-        return "h", r
-    if r <= 1.0 / TEXT_DIR_RATIO:
-        return "v", r
-    return None, r
+        return None, 0.0
+    ah, _, _ = best_angle(ink, 0.0, 12.0, 2.0)
+    av, _, _ = best_angle(ink, 90.0, 12.0, 2.0)
+    xs, ys = _points(ink)
+    eh = _empty_fraction(xs, ys, ah, 2.0)
+    ev = _empty_fraction(xs, ys, av, 2.0)
+    d = eh - ev
+    if d >= TEXT_DIR_MARGIN:
+        return "h", d
+    if d <= -TEXT_DIR_MARGIN:
+        return "v", d
+    return None, d
 
 
 def _line_bands(profile: np.ndarray, char_h: float):

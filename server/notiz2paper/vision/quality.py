@@ -17,8 +17,9 @@ from ..types import QualityReport
 from ._common import A4_MM, odd, to_gray
 
 # --- kalibrierte Schwellen (synthetische Testseiten, 10 px/mm, siehe tests/test_vision_quality.py) ---
-#: Schärfe (1/mm). Gemessen an Testseiten 10 px/mm: scharf ~13-16, Gauß σ=1 px ~10,
-#: σ=1.5 ~7.5, σ=2.5 ~4.9, σ=3.5 ~3.6. Warnung unterhalb (≈ σ > 1.7 px bei 10 px/mm).
+#: Schärfe (1/mm). Gemessen an Testseiten 10 px/mm: scharf ~11.7, Gauß σ=1 px 8.7,
+#: σ=1.5 7.1, σ=2 5.8, σ=2.5 4.7, σ=3.5 3.7; 12-MP-Testfoto scharf 10.5, σ=2.5 5.2.
+#: Warnung unterhalb (≈ σ > 1.7 px bei 10 px/mm).
 MIN_SHARPNESS = 6.5
 #: Papierhelligkeit (0..255, Median des geschätzten Hintergrunds). Normal 180-245,
 #: "sehr dunkel" (Belichtung x0.3) ~70.
@@ -27,8 +28,9 @@ MIN_PAPER_BRIGHTNESS = 95.0
 MIN_SNR = 6.0
 #: Kontrast (1 - Tinte/Papier). Kugelschreiber ~0.7-0.85, Bleistift ~0.35-0.55.
 MIN_CONTRAST = 0.18
-#: Schatten: Verhältnis 5%-/95%-Quantil der Papierhelligkeit auf dem Blatt.
-MIN_SHADOW_RATIO = 0.6
+#: Schatten: Verhältnis 5%-/95%-Quantil der Papierhelligkeit auf dem Blatt
+#: (Testfoto mit 50 % Abdunklung zur Ecke: 0.65, 35 %: 0.76, ohne: 1.0).
+MIN_SHADOW_RATIO = 0.7
 #: Auflösung (native px/mm) für kleine Indizes (~1.5 mm hoch).
 MIN_PX_PER_MM = 7.5
 #: Überbelichtung: Anteil gesättigter Pixel.
@@ -83,7 +85,10 @@ def _sharpness_q(tile: np.ndarray) -> float | None:
 def _pick_tiles(norm_small: np.ndarray, valid_small: np.ndarray | None, f: float, shape, tile: int, n: int = 8):
     """Kacheln (in voller Auflösung) mit viel, aber nicht zu viel Tinte."""
     H, W = shape
-    dark = (norm_small < 0.7).astype(np.float32)
+    vals = norm_small[valid_small > 0] if valid_small is not None else norm_small.ravel()
+    p_lo = float(np.percentile(vals, 0.5)) if vals.size else 0.5
+    thr = float(np.clip(p_lo + 0.15, 0.55, 0.88))     # relativ: auch blasser/unscharfer Bleistift
+    dark = (norm_small < thr).astype(np.float32)
     if valid_small is not None:
         dark *= valid_small
     ts = max(2, int(round(tile * f)))
@@ -131,7 +136,6 @@ def _assess(img_bgr: np.ndarray, *, page_mask: np.ndarray | None, px_per_mm: flo
     tiles = _pick_tiles(norm_small, vs.astype(np.float32) if vs is not None else None, f, (H, W),
                         tile=int(max(96, min(320, 22 * ppm))))
     qs, inks, noises = [], [], []
-    bg_full_cache = {}
     for (x0, y0, x1, y1) in tiles:
         t = gray[y0:y1, x0:x1].astype(np.float32)
         # lokaler Hintergrund (hochskaliert aus bg)
@@ -146,7 +150,6 @@ def _assess(img_bgr: np.ndarray, *, page_mask: np.ndarray | None, px_per_mm: flo
         paper = n[n > 0.85]
         if paper.size > 200:
             noises.append(float(1.4826 * np.median(np.abs(paper - np.median(paper)))) * brightness)
-    del bg_full_cache
     warnings: list[str] = []
     if qs:
         q_px = float(np.median(qs))
@@ -171,7 +174,7 @@ def _assess(img_bgr: np.ndarray, *, page_mask: np.ndarray | None, px_per_mm: flo
         warnings.append(W_BLUR)
     if tiles and contrast < MIN_CONTRAST:
         warnings.append(W_CONTRAST)
-    if shadow_ratio < MIN_SHADOW_RATIO:
+    if shadow_ratio < MIN_SHADOW_RATIO and brightness >= MIN_PAPER_BRIGHTNESS:
         warnings.append(W_SHADOW)
     res_ppm = native_px_per_mm if native_px_per_mm else ppm
     if check_resolution and res_ppm < MIN_PX_PER_MM:
