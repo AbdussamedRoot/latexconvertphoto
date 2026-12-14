@@ -343,6 +343,12 @@ def compose_formula(latex: str, x_height_px: float, rng: np.random.Generator,
         boxes.append([cx - hw, y0, cx + hw, y1])
     nuclei = [(_nucleus_index(gl, i) if gl[i].level > 0 else None) for i in range(n)]
     for i, g in enumerate(gl):
+        if g.label == "\\prime":
+            # Striche sind im Font winzig; handschriftlich deutlicher und länger
+            x0, y0, x1, y1 = boxes[i]
+            hh = max(y1 - y0, 0.62)
+            boxes[i] = [x0 + 0.04, y0 - 0.12, x1 + 0.04, y0 - 0.12 + hh]
+            continue
         if g.level == 0 or g.label in DOTS and g.label != ".":
             continue
         j = nuclei[i]

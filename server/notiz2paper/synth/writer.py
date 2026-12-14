@@ -77,7 +77,7 @@ class Writer:
     def pick(self, label: str, rng: np.random.Generator, bank: Optional[SymbolBank] = None) -> Glyph:
         """Glyph-Instanz für ``label`` (bevorzugt dieselbe je Seite)."""
         bank = bank or get_bank()
-        good = bank.good_instances(label, frac=0.5)
+        good = bank.good_instances(label, frac=0.38, minimum=5)
         if label not in self.choices:
             # rangbasiert gewichtet: typische Instanzen häufiger
             wts = np.linspace(1.0, 0.25, len(good))
