@@ -1,0 +1,382 @@
+{
+ "id": "s04",
+ "quelle": "synthetisch",
+ "papier": "liniert",
+ "format": "A4",
+ "stift": "blau",
+ "collegeblock": false,
+ "heft": false,
+ "randlinie": true,
+ "effekte": {
+  "photo_size": [
+   2400,
+   3200
+  ],
+  "sheet_scale": 0.88,
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "perspective": 0.05,
+  "rotation_deg": -1.0,
+  "shadow": 0.35,
+  "light_gradient": 0.15,
+  "vignette": 0.2,
+  "color_cast": 0.04,
+  "brightness": 0.98,
+  "blur_sigma": 0.7,
+  "motion_blur": 0.0,
+  "noise": 2.0,
+  "sharpen": 0.3,
+  "jpeg_quality": 90,
+  "lens_k1": 0.0,
+  "background": "stoff",
+  "sheet_shadow": 0.35,
+  "index_tightness": 0.0,
+  "hintergrund_gewaehlt": "stoff"
+ },
+ "bloecke": [
+  {
+   "typ": "text",
+   "latex": "Das ist die Smarr-Formel für Kerr.",
+   "herkunft": "text",
+   "bbox_flach": [
+    278,
+    478,
+    1479,
+    545
+   ],
+   "quad_foto": [
+    [
+     401.4,
+     563.9
+    ],
+    [
+     1355.5,
+     557.4
+    ],
+    [
+     1356.6,
+     610.1
+    ],
+    [
+     402.4,
+     617.0
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\nabla_{a}\\xi_{b}+\\nabla_{b}\\xi_{a}=0",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    468,
+    694,
+    1070,
+    770
+   ],
+   "quad_foto": [
+    [
+     556.3,
+     733.8
+    ],
+    [
+     1035.2,
+     730.0
+    ],
+    [
+     1036.4,
+     790.0
+    ],
+    [
+     557.5,
+     793.9
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\kappa k=1",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    456,
+    910,
+    664,
+    969
+   ],
+   "quad_foto": [
+    [
+     550.0,
+     904.9
+    ],
+    [
+     715.8,
+     903.4
+    ],
+    [
+     716.8,
+     950.1
+    ],
+    [
+     550.9,
+     951.6
+    ]
+   ]
+  },
+  {
+   "typ": "text",
+   "latex": "Der Vektor $k^{a}$ ist geodätisch.",
+   "herkunft": "text",
+   "bbox_flach": [
+    275,
+    1109,
+    1312,
+    1202
+   ],
+   "quad_foto": [
+    [
+     408.4,
+     1064.0
+    ],
+    [
+     1233.9,
+     1056.0
+    ],
+    [
+     1235.4,
+     1129.5
+    ],
+    [
+     409.8,
+     1137.8
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\sigma_{i}^{2}=h(z_{i}^{\\prime}\\gamma)",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    347,
+    1435,
+    707,
+    1515
+   ],
+   "quad_foto": [
+    [
+     470.8,
+     1322.2
+    ],
+    [
+     758.3,
+     1319.1
+    ],
+    [
+     759.5,
+     1382.5
+    ],
+    [
+     472.0,
+     1385.8
+    ]
+   ],
+   "quelle_id": "5afa9df8b8b0933f"
+  },
+  {
+   "typ": "durchgestrichen",
+   "latex": "\\omega_{ab}=-\\omega_{ba}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    535,
+    1666,
+    974,
+    1719
+   ],
+   "quad_foto": [
+    [
+     624.6,
+     1504.1
+    ],
+    [
+     974.6,
+     1499.8
+    ],
+    [
+     975.5,
+     1541.9
+    ],
+    [
+     625.4,
+     1546.2
+    ]
+   ],
+   "inhalt": "formel",
+   "art": "linie"
+  },
+  {
+   "typ": "formel",
+   "latex": "\\nabla_{a}(\\nabla^{a}\\xi^{b})=-R^{b}{}_{c}\\xi^{c}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    356,
+    1848,
+    1062,
+    1934
+   ],
+   "quad_foto": [
+    [
+     484.2,
+     1650.6
+    ],
+    [
+     1047.6,
+     1643.4
+    ],
+    [
+     1049.0,
+     1711.6
+    ],
+    [
+     485.5,
+     1719.1
+    ]
+   ]
+  },
+  {
+   "typ": "text",
+   "latex": "Antisymmetrie ausnutzen:",
+   "herkunft": "text",
+   "bbox_flach": [
+    299,
+    2070,
+    1230,
+    2153
+   ],
+   "quad_foto": [
+    [
+     441.9,
+     1828.0
+    ],
+    [
+     1184.8,
+     1817.8
+    ],
+    [
+     1186.2,
+     1883.7
+    ],
+    [
+     443.1,
+     1894.2
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "I_{i}=\\partial S/\\partial E_{i}",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    1159,
+    2375,
+    1510,
+    2462
+   ],
+   "quad_foto": [
+    [
+     1133.4,
+     2060.9
+    ],
+    [
+     1412.2,
+     2056.6
+    ],
+    [
+     1413.7,
+     2125.7
+    ],
+    [
+     1134.8,
+     2130.1
+    ]
+   ],
+   "quelle_id": "44dd91187a5b6ba3"
+  },
+  {
+   "typ": "eingerahmt",
+   "latex": "\\kappa=\\frac{r_{+}-r_{-}}{2(r_{+}^{2}+a^{2})}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    353,
+    2639,
+    910,
+    2879
+   ],
+   "quad_foto": [
+    [
+     493.7,
+     2281.4
+    ],
+    [
+     939.3,
+     2274.2
+    ],
+    [
+     943.1,
+     2465.5
+    ],
+    [
+     497.3,
+     2473.3
+    ]
+   ]
+  }
+ ],
+ "blatt_ecken_foto": [
+  [
+   172.4,
+   187.2
+  ],
+  [
+   2165.4,
+   177.6
+  ],
+  [
+   2232.4,
+   2986.9
+  ],
+  [
+   223.6,
+   3027.9
+  ]
+ ],
+ "foto_groesse": [
+  2400,
+  3200
+ ],
+ "blatt_groesse_px": [
+  2520,
+  3564
+ ],
+ "px_pro_mm": 12.0,
+ "x_hoehe_px": 33.62,
+ "homographie_flach_zu_foto": [
+  [
+   0.80038694,
+   0.01385087,
+   172.36665344
+  ],
+  [
+   -0.00303857,
+   0.79003915,
+   187.21864319
+  ],
+  [
+   4.38e-06,
+   -2.31e-06,
+   1.0
+  ]
+ ],
+ "seed": 1068,
+ "generator": "notiz2paper.synth 0.1",
+ "lizenz": "Handschrift abgeleitet aus MathWriting (Google, 2024), CC BY-NC-SA 4.0, https://github.com/google-research/google-research/tree/master/mathwriting"
+}

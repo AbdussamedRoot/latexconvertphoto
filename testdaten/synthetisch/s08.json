@@ -1,0 +1,384 @@
+{
+ "id": "s08",
+ "quelle": "synthetisch",
+ "papier": "blanko",
+ "format": "A4",
+ "stift": "blau",
+ "collegeblock": false,
+ "heft": false,
+ "randlinie": false,
+ "effekte": {
+  "photo_size": [
+   2400,
+   3200
+  ],
+  "sheet_scale": 0.88,
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "perspective": 0.03,
+  "rotation_deg": 3.5,
+  "shadow": 0.2,
+  "light_gradient": 0.15,
+  "vignette": 0.2,
+  "color_cast": 0.04,
+  "brightness": 0.9,
+  "blur_sigma": 1.0,
+  "motion_blur": 0.0,
+  "noise": 3.5,
+  "sharpen": 0.3,
+  "jpeg_quality": 90,
+  "lens_k1": 0.0,
+  "background": "holz_hell",
+  "sheet_shadow": 0.35,
+  "index_tightness": 0.0,
+  "hintergrund_gewaehlt": "holz_hell",
+  "jpeg_quality_datei": 78
+ },
+ "bloecke": [
+  {
+   "typ": "text",
+   "latex": "Für die Horizonte muss $\\Delta=0$ gelten.",
+   "herkunft": "text",
+   "bbox_flach": [
+    173,
+    333,
+    1444,
+    428
+   ],
+   "quad_foto": [
+    [
+     418.0,
+     399.2
+    ],
+    [
+     1410.6,
+     463.1
+    ],
+    [
+     1406.2,
+     536.7
+    ],
+    [
+     413.1,
+     472.8
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "T=\\frac{\\kappa}{2\\pi}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    412,
+    566,
+    634,
+    732
+   ],
+   "quad_foto": [
+    [
+     592.9,
+     591.9
+    ],
+    [
+     766.4,
+     603.1
+    ],
+    [
+     758.2,
+     732.0
+    ],
+    [
+     584.6,
+     720.8
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\nabla_{[a}\\xi_{b]}=\\nabla_{a}\\xi_{b}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    312,
+    865,
+    765,
+    943
+   ],
+   "quad_foto": [
+    [
+     499.6,
+     819.2
+    ],
+    [
+     854.2,
+     842.1
+    ],
+    [
+     850.4,
+     902.8
+    ],
+    [
+     495.6,
+     880.0
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\Delta\\sigma_{y}=Gb\\sqrt{\\rho}",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    452,
+    1089,
+    893,
+    1199
+   ],
+   "quad_foto": [
+    [
+     597.9,
+     1000.8
+    ],
+    [
+     943.5,
+     1023.1
+    ],
+    [
+     938.2,
+     1109.0
+    ],
+    [
+     592.4,
+     1086.7
+    ]
+   ],
+   "quelle_id": "98c98b42a0a6b3f3"
+  },
+  {
+   "typ": "text",
+   "latex": "Das Integral über den Horizont gibt",
+   "herkunft": "text",
+   "bbox_flach": [
+    195,
+    1288,
+    1438,
+    1377
+   ],
+   "quad_foto": [
+    [
+     386.4,
+     1143.2
+    ],
+    [
+     1361.5,
+     1206.2
+    ],
+    [
+     1357.3,
+     1275.8
+    ],
+    [
+     381.8,
+     1212.7
+    ]
+   ]
+  },
+  {
+   "typ": "durchgestrichen",
+   "latex": "A_{a}=\\phi k_{a}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    393,
+    1485,
+    738,
+    1558
+   ],
+   "quad_foto": [
+    [
+     531.7,
+     1307.3
+    ],
+    [
+     802.5,
+     1324.8
+    ],
+    [
+     798.9,
+     1382.0
+    ],
+    [
+     528.0,
+     1364.5
+    ]
+   ],
+   "inhalt": "formel",
+   "art": "linie"
+  },
+  {
+   "typ": "skizze",
+   "latex": "",
+   "herkunft": "skizze",
+   "bbox_flach": [
+    729,
+    1698,
+    1140,
+    2086
+   ],
+   "quad_foto": [
+    [
+     784.9,
+     1491.3
+    ],
+    [
+     1108.0,
+     1512.2
+    ],
+    [
+     1089.4,
+     1817.3
+    ],
+    [
+     765.7,
+     1796.3
+    ]
+   ],
+   "art": "kreis"
+  },
+  {
+   "typ": "formel",
+   "latex": "\\alpha a^{2}+\\beta=1",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    222,
+    2242,
+    627,
+    2329
+   ],
+   "quad_foto": [
+    [
+     358.5,
+     1893.3
+    ],
+    [
+     677.6,
+     1914.0
+    ],
+    [
+     673.2,
+     1982.7
+    ],
+    [
+     354.0,
+     1961.9
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\theta=(\\mu,\\sigma^{2})",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    352,
+    2473,
+    669,
+    2561
+   ],
+   "quad_foto": [
+    [
+     449.1,
+     2082.3
+    ],
+    [
+     699.1,
+     2098.6
+    ],
+    [
+     694.7,
+     2168.1
+    ],
+    [
+     444.6,
+     2151.9
+    ]
+   ],
+   "quelle_id": "ed8854187ecebdde"
+  },
+  {
+   "typ": "formel",
+   "latex": "r_{+}r_{-}=a^{2}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    217,
+    2699,
+    536,
+    2787
+   ],
+   "quad_foto": [
+    [
+     330.9,
+     2254.2
+    ],
+    [
+     582.8,
+     2270.6
+    ],
+    [
+     578.3,
+     2340.3
+    ],
+    [
+     326.3,
+     2323.9
+    ]
+   ]
+  }
+ ],
+ "blatt_ecken_foto": [
+  [
+   300.1,
+   133.1
+  ],
+  [
+   2265.6,
+   259.3
+  ],
+  [
+   2112.7,
+   3061.4
+  ],
+  [
+   113.8,
+   2930.7
+  ]
+ ],
+ "foto_groesse": [
+  2400,
+  3200
+ ],
+ "blatt_groesse_px": [
+  2520,
+  3564
+ ],
+ "px_pro_mm": 12.0,
+ "x_hoehe_px": 34.78,
+ "homographie_flach_zu_foto": [
+  [
+   0.77923427,
+   -0.05278626,
+   300.05792236
+  ],
+  [
+   0.04999178,
+   0.77117793,
+   133.1428833
+  ],
+  [
+   -3.2e-07,
+   -4.7e-06,
+   1.0
+  ]
+ ],
+ "seed": 1136,
+ "generator": "notiz2paper.synth 0.1",
+ "lizenz": "Handschrift abgeleitet aus MathWriting (Google, 2024), CC BY-NC-SA 4.0, https://github.com/google-research/google-research/tree/master/mathwriting"
+}

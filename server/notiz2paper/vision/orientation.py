@@ -19,7 +19,7 @@ import numpy as np
 #: Profilschärfe-Verhältnis, ab dem die Textrichtung als eindeutig gilt.
 TEXT_DIR_RATIO = 1.25
 #: Evidenzschwelle für 180°-Drehung (negativ = steht auf dem Kopf).
-FLIP_EVIDENCE = -0.30
+FLIP_EVIDENCE = -0.20
 
 
 def thin_line_map(norm_small: np.ndarray, ppm: float) -> np.ndarray:
@@ -27,13 +27,25 @@ def thin_line_map(norm_small: np.ndarray, ppm: float) -> np.ndarray:
     dark = cv2.subtract(np.full_like(norm_small, 255), norm_small)
     k = max(3, int(round(1.2 * ppm)) | 1)
     bh = cv2.morphologyEx(dark, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (k, k)))
-    return (bh > 10).astype(np.uint8)
+    return _zero_border((bh > 10).astype(np.uint8), ppm)
+
+
+def _zero_border(m: np.ndarray, ppm: float, mm: float = 3.0) -> np.ndarray:
+    """Randstreifen ausblenden (Reste der Blattkante / des Tisches)."""
+    b = max(2, int(round(mm * ppm)))
+    m[:b] = 0
+    m[-b:] = 0
+    m[:, :b] = 0
+    m[:, -b:] = 0
+    return m
 
 
 def ink_map(norm_small: np.ndarray, ppm: float, *, thr: int = 60) -> np.ndarray:
     """Binärkarte der Tinte ohne lange gerade Linien (Raster, Randlinie, Unterstreichungen)."""
     dark = cv2.subtract(np.full_like(norm_small, 255), norm_small)
-    m = (dark > thr).astype(np.uint8)
+    m = _zero_border((dark > thr).astype(np.uint8), ppm)
+    if m.mean() < 0.004:      # blasse Schrift (Bleistift): Schwelle senken
+        m = _zero_border((dark > max(25, thr // 2)).astype(np.uint8), ppm)
     L = max(9, int(round(9.0 * ppm)))
     lh = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (L, 1)))
     lv = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, L)))

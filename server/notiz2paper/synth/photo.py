@@ -164,8 +164,12 @@ def make_background(kind: str, size: tuple[int, int], rng: np.random.Generator) 
 # Hauptfunktion
 # ---------------------------------------------------------------------------
 
-def simulate_photo(paper: np.ndarray, rng: np.random.Generator, eff: PhotoEffects) -> PhotoResult:
-    """Flaches Papierbild (float32 BGR) -> simuliertes Handyfoto."""
+def simulate_photo(paper: np.ndarray, rng: np.random.Generator, eff: PhotoEffects,
+                   sheet_alpha: Optional[np.ndarray] = None) -> PhotoResult:
+    """Flaches Papierbild (float32 BGR) -> simuliertes Handyfoto.
+
+    ``sheet_alpha``: optionale Deckung des Blattes (z. B. Löcher = 0, dort scheint der Tisch durch).
+    """
     Hs, Ws = paper.shape[:2]
     PW, PH = eff.photo_size
     Hm = sheet_homography((Ws, Hs), eff, rng)
@@ -177,7 +181,8 @@ def simulate_photo(paper: np.ndarray, rng: np.random.Generator, eff: PhotoEffect
     if scale < 0.95:
         src = cv2.GaussianBlur(paper, (0, 0), 0.45 / max(scale, 0.2))
     warped = cv2.warpPerspective(src, Hm, (PW, PH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-    mask = cv2.warpPerspective(np.ones((Hs, Ws), np.float32), Hm, (PW, PH), flags=cv2.INTER_LINEAR,
+    sa = sheet_alpha if sheet_alpha is not None else np.ones((Hs, Ws), np.float32)
+    mask = cv2.warpPerspective(sa.astype(np.float32), Hm, (PW, PH), flags=cv2.INTER_LINEAR,
                                borderMode=cv2.BORDER_CONSTANT)
     mask = np.clip(mask, 0, 1)
 

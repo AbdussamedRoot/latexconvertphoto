@@ -1,0 +1,388 @@
+{
+ "id": "s05",
+ "quelle": "synthetisch",
+ "papier": "liniert",
+ "format": "A4",
+ "stift": "schwarz",
+ "collegeblock": false,
+ "heft": false,
+ "randlinie": true,
+ "effekte": {
+  "photo_size": [
+   2400,
+   3200
+  ],
+  "sheet_scale": 0.88,
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "perspective": 0.025,
+  "rotation_deg": 2.5,
+  "shadow": 0.1,
+  "light_gradient": 0.15,
+  "vignette": 0.2,
+  "color_cast": 0.04,
+  "brightness": 0.92,
+  "blur_sigma": 0.9,
+  "motion_blur": 0.0,
+  "noise": 3.0,
+  "sharpen": 0.3,
+  "jpeg_quality": 90,
+  "lens_k1": 0.0,
+  "background": "holz_hell",
+  "sheet_shadow": 0.35,
+  "index_tightness": 0.0,
+  "hintergrund_gewaehlt": "holz_hell",
+  "jpeg_quality_datei": 78
+ },
+ "bloecke": [
+  {
+   "typ": "text",
+   "latex": "Ricci-Identität für Killing-Vektoren:",
+   "herkunft": "text",
+   "bbox_flach": [
+    304,
+    455,
+    1567,
+    541
+   ],
+   "quad_foto": [
+    [
+     494.1,
+     539.2
+    ],
+    [
+     1480.8,
+     571.6
+    ],
+    [
+     1477.9,
+     640.2
+    ],
+    [
+     491.5,
+     607.0
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\nabla^{a}\\nabla_{a}\\xi_{b}=-R_{bc}\\xi^{c}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    482,
+    674,
+    1089,
+    747
+   ],
+   "quad_foto": [
+    [
+     625.2,
+     716.7
+    ],
+    [
+     1097.8,
+     733.1
+    ],
+    [
+     1095.4,
+     791.1
+    ],
+    [
+     623.0,
+     774.3
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\delta\\phi=\\partial_{a}\\phi\\delta x^{a}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    1182,
+    890,
+    1620,
+    966
+   ],
+   "quad_foto": [
+    [
+     1163.6,
+     907.1
+    ],
+    [
+     1508.0,
+     919.7
+    ],
+    [
+     1505.4,
+     980.2
+    ],
+    [
+     1161.1,
+     967.3
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\Delta=r^{2}-2Mr+a^{2}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    425,
+    1095,
+    1052,
+    1164
+   ],
+   "quad_foto": [
+    [
+     568.4,
+     1046.9
+    ],
+    [
+     1055.3,
+     1065.6
+    ],
+    [
+     1053.1,
+     1120.2
+    ],
+    [
+     566.3,
+     1101.1
+    ]
+   ],
+   "gruppe": "h1",
+   "zeile": 1,
+   "align": "\\Delta &= r^{2}-2Mr+a^{2}"
+  },
+  {
+   "typ": "formel",
+   "latex": "=(r-r_{+})(r-r_{-})",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    494,
+    1205,
+    1088,
+    1280
+   ],
+   "quad_foto": [
+    [
+     618.4,
+     1135.5
+    ],
+    [
+     1079.9,
+     1153.7
+    ],
+    [
+     1077.5,
+     1213.0
+    ],
+    [
+     616.1,
+     1194.5
+    ]
+   ],
+   "gruppe": "h1",
+   "zeile": 2,
+   "align": "&= (r-r_{+})(r-r_{-})"
+  },
+  {
+   "typ": "formel",
+   "latex": "\\gamma_{i}={\\phi_{i}}^{2}",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    1283,
+    1411,
+    1569,
+    1492
+   ],
+   "quad_foto": [
+    [
+     1225.8,
+     1322.7
+    ],
+    [
+     1450.3,
+     1332.0
+    ],
+    [
+     1447.6,
+     1396.2
+    ],
+    [
+     1223.1,
+     1386.7
+    ]
+   ],
+   "quelle_id": "2729c06a9c65239f"
+  },
+  {
+   "typ": "text",
+   "latex": "Das ist die Smarr-Formel für Kerr.",
+   "herkunft": "text",
+   "bbox_flach": [
+    301,
+    1623,
+    1541,
+    1693
+   ],
+   "quad_foto": [
+    [
+     457.0,
+     1457.3
+    ],
+    [
+     1421.2,
+     1498.9
+    ],
+    [
+     1418.8,
+     1554.3
+    ],
+    [
+     455.0,
+     1512.1
+    ]
+   ]
+  },
+  {
+   "typ": "skizze",
+   "latex": "",
+   "herkunft": "skizze",
+   "bbox_flach": [
+    1413,
+    1820,
+    2058,
+    2221
+   ],
+   "quad_foto": [
+    [
+     1314.2,
+     1650.2
+    ],
+    [
+     1822.5,
+     1673.0
+    ],
+    [
+     1808.5,
+     1990.8
+    ],
+    [
+     1301.0,
+     1966.2
+    ]
+   ],
+   "art": "achsen"
+  },
+  {
+   "typ": "formel",
+   "latex": "\\mu_{eff}=K(\\frac{\\partial u}{\\partial y})^{n-1}",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    343,
+    2438,
+    897,
+    2607
+   ],
+   "quad_foto": [
+    [
+     465.2,
+     2095.2
+    ],
+    [
+     892.3,
+     2116.7
+    ],
+    [
+     887.1,
+     2248.8
+    ],
+    [
+     460.2,
+     2226.7
+    ]
+   ],
+   "quelle_id": "11e4197d77bff434"
+  },
+  {
+   "typ": "formel",
+   "latex": "\\nabla_{a}(\\nabla^{a}\\xi^{b})=-R^{b}{}_{c}\\xi^{c}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    381,
+    2789,
+    1072,
+    2874
+   ],
+   "quad_foto": [
+    [
+     484.0,
+     2369.7
+    ],
+    [
+     1017.0,
+     2398.2
+    ],
+    [
+     1014.3,
+     2464.6
+    ],
+    [
+     481.5,
+     2435.8
+    ]
+   ]
+  }
+ ],
+ "blatt_ecken_foto": [
+  [
+   273.0,
+   172.6
+  ],
+  [
+   2256.8,
+   229.7
+  ],
+  [
+   2127.0,
+   3070.4
+  ],
+  [
+   170.8,
+   2952.8
+  ]
+ ],
+ "foto_groesse": [
+  2400,
+  3200
+ ],
+ "blatt_groesse_px": [
+  2520,
+  3564
+ ],
+ "px_pro_mm": 12.0,
+ "x_hoehe_px": 33.97,
+ "homographie_flach_zu_foto": [
+  [
+   0.7676727,
+   -0.02805788,
+   272.95233154
+  ],
+  [
+   0.02065642,
+   0.79057958,
+   172.63282776
+  ],
+  [
+   -8.67e-06,
+   3.56e-06,
+   1.0
+  ]
+ ],
+ "seed": 1085,
+ "generator": "notiz2paper.synth 0.1",
+ "lizenz": "Handschrift abgeleitet aus MathWriting (Google, 2024), CC BY-NC-SA 4.0, https://github.com/google-research/google-research/tree/master/mathwriting"
+}

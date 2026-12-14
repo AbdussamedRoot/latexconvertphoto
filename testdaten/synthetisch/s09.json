@@ -1,0 +1,381 @@
+{
+ "id": "s09",
+ "quelle": "synthetisch",
+ "papier": "kariert",
+ "format": "A4",
+ "stift": "blau",
+ "collegeblock": true,
+ "heft": false,
+ "randlinie": false,
+ "effekte": {
+  "photo_size": [
+   2400,
+   3200
+  ],
+  "sheet_scale": 0.88,
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "perspective": 0.04,
+  "rotation_deg": -2.0,
+  "shadow": 0.3,
+  "light_gradient": 0.15,
+  "vignette": 0.2,
+  "color_cast": 0.04,
+  "brightness": 1.0,
+  "blur_sigma": 0.7,
+  "motion_blur": 0.0,
+  "noise": 2.0,
+  "sharpen": 0.3,
+  "jpeg_quality": 90,
+  "lens_k1": 0.0,
+  "background": "stoff",
+  "sheet_shadow": 0.35,
+  "index_tightness": 0.0,
+  "hintergrund_gewaehlt": "stoff",
+  "jpeg_quality_datei": 84
+ },
+ "bloecke": [
+  {
+   "typ": "text",
+   "latex": "Hier ist $k^{a}$ ein Nullvektor.",
+   "herkunft": "text",
+   "bbox_flach": [
+    301,
+    219,
+    1195,
+    289
+   ],
+   "quad_foto": [
+    [
+     373.3,
+     383.8
+    ],
+    [
+     1104.1,
+     358.5
+    ],
+    [
+     1106.3,
+     414.8
+    ],
+    [
+     375.8,
+     440.5
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\phi=\\frac{2M}{r}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    630,
+    470,
+    897,
+    647
+   ],
+   "quad_foto": [
+    [
+     652.0,
+     577.1
+    ],
+    [
+     869.9,
+     569.2
+    ],
+    [
+     875.8,
+     711.5
+    ],
+    [
+     658.1,
+     719.7
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "ds^{2}=-f(r)dt^{2}+\\frac{dr^{2}}{h(r)}+r^{2}d\\Omega^{2}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    583,
+    813,
+    1700,
+    1020
+   ],
+   "quad_foto": [
+    [
+     625.4,
+     854.7
+    ],
+    [
+     1530.6,
+     819.6
+    ],
+    [
+     1536.8,
+     984.6
+    ],
+    [
+     632.5,
+     1021.0
+    ]
+   ]
+  },
+  {
+   "typ": "text",
+   "latex": "Zweite Strukturgleichung:",
+   "herkunft": "text",
+   "bbox_flach": [
+    320,
+    1115,
+    1175,
+    1208
+   ],
+   "quad_foto": [
+    [
+     420.9,
+     1105.9
+    ],
+    [
+     1116.6,
+     1077.5
+    ],
+    [
+     1119.5,
+     1151.7
+    ],
+    [
+     424.2,
+     1180.6
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\delta\\phi=\\partial_{a}\\phi\\delta x^{a}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    584,
+    1368,
+    1005,
+    1441
+   ],
+   "quad_foto": [
+    [
+     645.3,
+     1299.7
+    ],
+    [
+     987.1,
+     1285.1
+    ],
+    [
+     989.5,
+     1343.3
+    ],
+    [
+     647.8,
+     1358.0
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "e^{(\\alpha\\beta^{*}-\\alpha^{*}\\beta)/2}",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    516,
+    1627,
+    831,
+    1725
+   ],
+   "quad_foto": [
+    [
+     598.8,
+     1509.0
+    ],
+    [
+     854.7,
+     1497.6
+    ],
+    [
+     857.9,
+     1575.6
+    ],
+    [
+     602.2,
+     1587.1
+    ]
+   ],
+   "quelle_id": "3da4bfec3a6a102b"
+  },
+  {
+   "typ": "text",
+   "latex": "Ricci-Identität für Killing-Vektoren:",
+   "herkunft": "text",
+   "bbox_flach": [
+    314,
+    1833,
+    1504,
+    1933
+   ],
+   "quad_foto": [
+    [
+     441.4,
+     1680.7
+    ],
+    [
+     1403.9,
+     1636.6
+    ],
+    [
+     1406.9,
+     1715.7
+    ],
+    [
+     445.0,
+     1760.4
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\hat{A}_{j}\\psi=a_{j}\\psi",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    636,
+    2125,
+    897,
+    2228
+   ],
+   "quad_foto": [
+    [
+     713.3,
+     1900.7
+    ],
+    [
+     924.5,
+     1890.6
+    ],
+    [
+     927.9,
+     1972.1
+    ],
+    [
+     716.8,
+     1982.4
+    ]
+   ],
+   "quelle_id": "ab8a88b94f9489c4"
+  },
+  {
+   "typ": "formel",
+   "latex": "\\nabla^{a}\\nabla_{a}\\xi_{b}=-R_{bc}\\xi^{c}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    1121,
+    2385,
+    1750,
+    2460
+   ],
+   "quad_foto": [
+    [
+     1113.4,
+     2087.3
+    ],
+    [
+     1617.0,
+     2062.4
+    ],
+    [
+     1619.2,
+     2121.3
+    ],
+    [
+     1115.8,
+     2146.5
+    ]
+   ]
+  },
+  {
+   "typ": "eingerahmt",
+   "latex": "\\delta M=\\frac{\\kappa}{8\\pi}\\delta A+\\Omega_{H}\\delta J",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    650,
+    2615,
+    1413,
+    2841
+   ],
+   "quad_foto": [
+    [
+     741.2,
+     2287.9
+    ],
+    [
+     1354.8,
+     2256.6
+    ],
+    [
+     1361.6,
+     2433.9
+    ],
+    [
+     748.8,
+     2466.2
+    ]
+   ]
+  }
+ ],
+ "blatt_ecken_foto": [
+  [
+   117.1,
+   214.4
+  ],
+  [
+   2164.7,
+   146.5
+  ],
+  [
+   2258.2,
+   2948.4
+  ],
+  [
+   247.7,
+   3063.9
+  ]
+ ],
+ "foto_groesse": [
+  2400,
+  3200
+ ],
+ "blatt_groesse_px": [
+  2520,
+  3564
+ ],
+ "px_pro_mm": 12.0,
+ "x_hoehe_px": 34.3,
+ "homographie_flach_zu_foto": [
+  [
+   0.82780736,
+   0.03788514,
+   117.05194855
+  ],
+  [
+   -0.02592326,
+   0.81472788,
+   214.43058777
+  ],
+  [
+   7.04e-06,
+   4.96e-06,
+   1.0
+  ]
+ ],
+ "seed": 1153,
+ "generator": "notiz2paper.synth 0.1",
+ "lizenz": "Handschrift abgeleitet aus MathWriting (Google, 2024), CC BY-NC-SA 4.0, https://github.com/google-research/google-research/tree/master/mathwriting"
+}

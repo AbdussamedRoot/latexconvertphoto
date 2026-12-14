@@ -207,6 +207,41 @@ class ContentPools:
 _POOLS: Optional[ContentPools] = None
 
 
+def mw_xheight(e) -> tuple[float, float, bool]:
+    """x-Höhe (normierte Ink-Einheiten), Unterlängen-Anteil und Konsistenz eines echten Ausdrucks.
+
+    Drei unabhängige Schätzungen (Gesamthöhe, Breite, Median-Glyphhöhe aus zusammengefassten
+    Strichen) gegen das mathtext-Layout des Labels; Ergebnis = Median. ``ok`` = die Schätzungen
+    weichen höchstens um Faktor 1,6 voneinander ab.
+    """
+    from .compose import DOTS, FLAT, layout_metrics, mathtext_layout
+
+    lay = mathtext_layout(e.label)
+    lm = layout_metrics(e.label)
+    desc = lm["descent"] / max(lm["height"], 1e-6)
+    ests = [e.h / max(lm["height"], 1e-6), e.w / max(lm["width"] * 1.12, 1e-6)]
+    gh = [g.box[3] - g.box[1] for g in lay.glyphs if g.label not in FLAT and g.label not in DOTS
+          and g.box[3] - g.box[1] > 0.3]
+    bbs = sorted([[float(st[:, 0].min()), float(st[:, 1].min()), float(st[:, 0].max()), float(st[:, 1].max())]
+                  for st in e.strokes if len(st)], key=lambda b: b[0])
+    merged: list[list[float]] = []
+    for b in bbs:
+        if merged:
+            m = merged[-1]
+            ov = min(m[2], b[2]) - max(m[0], b[0])
+            if ov > 0.5 * max(1e-6, min(m[2] - m[0], b[2] - b[0])):
+                merged[-1] = [min(m[0], b[0]), min(m[1], b[1]), max(m[2], b[2]), max(m[3], b[3])]
+                continue
+        merged.append(list(b))
+    sh = [m[3] - m[1] for m in merged]
+    sh = [v for v in sh if v > 0.15 * max(sh)] if sh else []
+    if gh and sh:
+        ests.append(float(np.median(sh)) / float(np.median(gh)))
+    xh = float(np.median(ests))
+    ok = max(ests) / max(min(ests), 1e-9) <= 1.6
+    return xh, desc, ok
+
+
 def renderable(latex: str) -> bool:
     from .compose import missing_symbols
 
@@ -235,5 +270,12 @@ def get_pools() -> ContentPools:
         herl = [h for h in HERLEITUNGEN
                 if renderable(h[0] + "=" + h[1]) and renderable("=" + h[2])]
         saetze = [s for s in SAETZE if text_ok(s)]
-        _POOLS = ContentPools(formeln, ergebnisse, herl, saetze, list(mathwriting_auswahl()))
+        mw = []
+        for e in mathwriting_auswahl():
+            try:
+                if mw_xheight(e)[2]:
+                    mw.append(e)
+            except Exception:
+                continue
+        _POOLS = ContentPools(formeln, ergebnisse, herl, saetze, mw)
     return _POOLS

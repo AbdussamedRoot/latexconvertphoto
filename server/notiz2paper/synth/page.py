@@ -333,12 +333,12 @@ def sketch_strokes(kind: str, w: float, h: float, xh: float, writer: Writer,
 
 def _mw_strokes(e: Expression, xh: float) -> tuple[list[np.ndarray], tuple[float, float, float, float]]:
     """Echter MathWriting-Ausdruck, skaliert auf x-Höhe ``xh``, Grundlinie bei y = 0."""
-    s = xh / max(e.x_height, 1e-6)
+    from .content import mw_xheight
     try:
-        lm = layout_metrics(e.label)
-        desc = lm["descent"] / max(lm["height"], 1e-6)
+        xh_norm, desc, _ = mw_xheight(e)
     except Exception:
-        desc = 0.25
+        xh_norm, desc = max(e.x_height, 1e-6), 0.25
+    s = xh / xh_norm
     hpx = e.h * s
     strokes = [np.asarray(st, np.float64) * s for st in e.strokes]
     base = hpx * (1 - desc)
@@ -365,7 +365,8 @@ def _formula_ink(latex: str, herkunft: str, mw_index: Optional[int], xh: float, 
 class _Layouter:
     """Vertikaler Zeilenfluss auf dem Papier (an Linien/Kästchen ausgerichtet)."""
 
-    def __init__(self, paper: Paper, xh: float, rng: np.random.Generator):
+    def __init__(self, paper: Paper, xh: float, rng: np.random.Generator, extra_gap: float = 0.0):
+        self.extra_gap = extra_gap
         self.p = paper
         self.xh = xh
         self.rng = rng
@@ -410,7 +411,7 @@ class _Layouter:
         bx0, by0, bx1, by1 = bbox
         ascent, descent = -by0, by1
         width = bx1 - bx0
-        gap = self.xh * gap_factor * self.rng.uniform(0.8, 1.5)
+        gap = self.xh * gap_factor * self.rng.uniform(0.8, 1.5) + self.extra_gap * min(gap_factor, 1.0)
         base = self.baseline_for(ascent, gap)
         if base + descent > self.p.writable[3]:
             return None
@@ -432,9 +433,9 @@ def _bbox_of(strokes) -> tuple[float, float, float, float]:
 
 
 def layout_page(paper: Paper, plan: list[dict], writer: Writer, pen: Pen, xh: float,
-                rng: np.random.Generator, tight: float = 0.0) -> list[Block]:
+                rng: np.random.Generator, tight: float = 0.0, extra_gap: float = 0.0) -> list[Block]:
     """Plan auf das Papier setzen. Inhalte, die nicht passen, werden ausgelassen."""
-    L = _Layouter(paper, xh, rng)
+    L = _Layouter(paper, xh, rng, extra_gap)
     wx0, wy0, wx1, wy1 = paper.writable
     s = paper.spec.px_per_mm
     pools = get_pools()
@@ -577,10 +578,21 @@ def make_page(spec: PageSpec) -> tuple[np.ndarray, dict]:
     xh_mm = spec.x_height_mm if spec.x_height_mm is not None else float(rng.uniform(2.6, 3.2))
     xh = xh_mm * spec.px_per_mm
     plan = _plan_contents(spec, rng)
+    state = rng.bit_generator.state
     blocks = layout_page(paper, plan, writer, pen, xh, rng, spec.index_tightness)
+    if len(blocks) > 1:
+        # zweiter Durchgang mit identischen Zufallszahlen: freien Platz auf die Abstände verteilen
+        free = paper.writable[3] - max(b.bbox[3] for b in blocks)
+        n_gaps = sum(1 for b in blocks if not (b.extra.get("zeile") == 2))
+        extra = float(min(max(0.0, free) * 0.7 / max(1, n_gaps), 3.0 * xh))
+        if extra > 0.3 * xh:
+            rng.bit_generator.state = state
+            blocks2 = layout_page(paper, plan, writer, pen, xh, rng, spec.index_tightness, extra_gap=extra)
+            if len(blocks2) == len(blocks):
+                blocks = blocks2
     flat = render_blocks(paper, blocks, pen, rng)
     eff = spec.effects()
-    ph = simulate_photo(flat, rng, eff)
+    ph = simulate_photo(flat, rng, eff, sheet_alpha=paper.alpha)
     bl = []
     for b in blocks:
         ib = _ibox(b.bbox)

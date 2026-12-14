@@ -1,0 +1,512 @@
+{
+ "generator": "notiz2paper.synth 0.1",
+ "seed": 1,
+ "befehl": "python3 -m notiz2paper.synth.make_testset --out /home/user/latexconvertphoto/testdaten/synthetisch --seed 1",
+ "quelle": "synthetisch",
+ "lizenz": "Handschrift abgeleitet aus MathWriting (Google, 2024), CC BY-NC-SA 4.0, https://github.com/google-research/google-research/tree/master/mathwriting – Testsatz ebenfalls CC BY-NC-SA 4.0",
+ "anzahl_seiten": 12,
+ "bytes_gesamt": 12334209,
+ "seiten": [
+  {
+   "id": "s01",
+   "beschreibung": "kariert A4, Kugelschreiber blau, Herleitung + Rahmen + Streichung",
+   "papier": "kariert",
+   "format": "A4",
+   "stift": "blau",
+   "collegeblock": false,
+   "heft": false,
+   "seed": 1017,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 2,
+   "formelzeilen": 8,
+   "physikbank": 5,
+   "bloecke": {
+    "text": 2,
+    "formel": 7,
+    "durchgestrichen": 1,
+    "eingerahmt": 1
+   },
+   "besonderheiten": [
+    "Rahmen",
+    "durchgestrichen",
+    "„=“-Herleitung"
+   ],
+   "jpeg_quality": 81,
+   "dateien": {
+    "jpg": {
+     "datei": "s01.jpg",
+     "bytes": 1150067,
+     "sha256": "394e96a052de6efc87cc5ad9c53b9320d102d7ee30bafc8b171abe8ca339a4da"
+    },
+    "tex": {
+     "datei": "s01.tex",
+     "bytes": 554,
+     "sha256": "c04fd60f58c17594c4ca05f860cc45fa0d664eab8bedfc2baf9eb762f7db126d"
+    },
+    "json": {
+     "datei": "s01.json",
+     "bytes": 5454,
+     "sha256": "c93d0bb83d9b0be5c9f2e04d6a80e96ba49f6689a0d2c95ebec118c75b1f7589"
+    }
+   }
+  },
+  {
+   "id": "s02",
+   "beschreibung": "kariert A4, Kugelschreiber schwarz, Skizze, engere Indizes",
+   "papier": "kariert",
+   "format": "A4",
+   "stift": "schwarz",
+   "collegeblock": false,
+   "heft": false,
+   "seed": 1034,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 3,
+   "formelzeilen": 6,
+   "physikbank": 4,
+   "bloecke": {
+    "text": 3,
+    "formel": 5,
+    "skizze": 1,
+    "eingerahmt": 1
+   },
+   "besonderheiten": [
+    "Rahmen",
+    "Skizze"
+   ],
+   "jpeg_quality": 81,
+   "dateien": {
+    "jpg": {
+     "datei": "s02.jpg",
+     "bytes": 1172738,
+     "sha256": "07ce8ab22e3f8a6b31ceb27174e53233c5e3645f7940a0c379f54a14b98ac9c2"
+    },
+    "tex": {
+     "datei": "s02.tex",
+     "bytes": 490,
+     "sha256": "3f692fd9cdcd1d1616eb69eef2fb95c9a96d4a00d9882cb5e05205ed6c12f4a5"
+    },
+    "json": {
+     "datei": "s02.json",
+     "bytes": 4868,
+     "sha256": "75b3da033908b8da6423ff6c660652a92ebf8d67a21534624049c774e74fc9c0"
+    }
+   }
+  },
+  {
+   "id": "s03",
+   "beschreibung": "kariert A4, Bleistift (hell, körnig)",
+   "papier": "kariert",
+   "format": "A4",
+   "stift": "bleistift",
+   "collegeblock": false,
+   "heft": false,
+   "seed": 1051,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 3,
+   "formelzeilen": 7,
+   "physikbank": 5,
+   "bloecke": {
+    "text": 3,
+    "formel": 7,
+    "durchgestrichen": 1
+   },
+   "besonderheiten": [
+    "durchgestrichen"
+   ],
+   "jpeg_quality": 81,
+   "dateien": {
+    "jpg": {
+     "datei": "s03.jpg",
+     "bytes": 1086483,
+     "sha256": "3187c1b63568eff0df2c4ec0306e388d79d3501035ef65ec95762febf7d71ddb"
+    },
+    "tex": {
+     "datei": "s03.tex",
+     "bytes": 535,
+     "sha256": "496a889899d11c53a9745a2c6968a76171b46c125ac0bf180b5e9ec10c15b992"
+    },
+    "json": {
+     "datei": "s03.json",
+     "bytes": 5243,
+     "sha256": "8575a7be9320b0a1b56aeac39a535ca41aaec8793d5e2b9a5bba1ca5e80ccc4d"
+    }
+   }
+  },
+  {
+   "id": "s04",
+   "beschreibung": "liniert A4 mit Randlinie, blau",
+   "papier": "liniert",
+   "format": "A4",
+   "stift": "blau",
+   "collegeblock": false,
+   "heft": false,
+   "seed": 1068,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 3,
+   "formelzeilen": 6,
+   "physikbank": 4,
+   "bloecke": {
+    "text": 3,
+    "formel": 5,
+    "durchgestrichen": 1,
+    "eingerahmt": 1
+   },
+   "besonderheiten": [
+    "Rahmen",
+    "durchgestrichen"
+   ],
+   "jpeg_quality": 90,
+   "dateien": {
+    "jpg": {
+     "datei": "s04.jpg",
+     "bytes": 1176018,
+     "sha256": "23609fb41be502ab36f97d2e27365041a4a3352232c3e20523824e09f33f90b8"
+    },
+    "tex": {
+     "datei": "s04.tex",
+     "bytes": 478,
+     "sha256": "514aa48d66576b97ab659ba8b5c9babe29b27c987d20df7aa00c8e26cfecd1c9"
+    },
+    "json": {
+     "datei": "s04.json",
+     "bytes": 4853,
+     "sha256": "9c01c41cf033efaa3eb9c770456c89280ae21f00c667659fcf8b6a25a8fbecf1"
+    }
+   }
+  },
+  {
+   "id": "s05",
+   "beschreibung": "liniert A4 mit Randlinie, schwarz, Skizze + Herleitung",
+   "papier": "liniert",
+   "format": "A4",
+   "stift": "schwarz",
+   "collegeblock": false,
+   "heft": false,
+   "seed": 1085,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 2,
+   "formelzeilen": 7,
+   "physikbank": 5,
+   "bloecke": {
+    "text": 2,
+    "formel": 7,
+    "skizze": 1
+   },
+   "besonderheiten": [
+    "Skizze",
+    "„=“-Herleitung"
+   ],
+   "jpeg_quality": 78,
+   "dateien": {
+    "jpg": {
+     "datei": "s05.jpg",
+     "bytes": 748000,
+     "sha256": "4b0333dfdd817b39220e124a4bebd5b1508647cc5753f337862d8525f0d6f8cf"
+    },
+    "tex": {
+     "datei": "s05.tex",
+     "bytes": 481,
+     "sha256": "fd68c8b3001cf89a9dbc1c492f1ad5913c5ae3de2a3b64a0bb12f4ab27d6182e"
+    },
+    "json": {
+     "datei": "s05.json",
+     "bytes": 5013,
+     "sha256": "d827f7248408f86846701e732203ed68834f44d40c76a00adfc1de4c088dfbc4"
+    }
+   }
+  },
+  {
+   "id": "s06",
+   "beschreibung": "Collegeblock liniert (Lochrand, Randlinie), blau, engere Indizes",
+   "papier": "liniert",
+   "format": "A4",
+   "stift": "blau",
+   "collegeblock": true,
+   "heft": false,
+   "seed": 1102,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 2,
+   "formelzeilen": 7,
+   "physikbank": 5,
+   "bloecke": {
+    "text": 2,
+    "formel": 6,
+    "eingerahmt": 1,
+    "durchgestrichen": 1
+   },
+   "besonderheiten": [
+    "Rahmen",
+    "durchgestrichen"
+   ],
+   "jpeg_quality": 90,
+   "dateien": {
+    "jpg": {
+     "datei": "s06.jpg",
+     "bytes": 1145699,
+     "sha256": "88a286ab18c681b4265b13e7bd543ee138ea9dd78c6add7feee0a971c03696cf"
+    },
+    "tex": {
+     "datei": "s06.tex",
+     "bytes": 525,
+     "sha256": "eeb29c8f8c0069c673a7083185e202801fbfd8abf73129507660e9974f6eb6d0"
+    },
+    "json": {
+     "datei": "s06.json",
+     "bytes": 4920,
+     "sha256": "78d4f66a1972e252422ca2b9d6c1029228747e89324e04e1413060b6528ca931"
+    }
+   }
+  },
+  {
+   "id": "s07",
+   "beschreibung": "blanko A4, schwarz",
+   "papier": "blanko",
+   "format": "A4",
+   "stift": "schwarz",
+   "collegeblock": false,
+   "heft": false,
+   "seed": 1119,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 3,
+   "formelzeilen": 7,
+   "physikbank": 5,
+   "bloecke": {
+    "text": 3,
+    "formel": 6,
+    "eingerahmt": 1
+   },
+   "besonderheiten": [
+    "Rahmen"
+   ],
+   "jpeg_quality": 84,
+   "dateien": {
+    "jpg": {
+     "datei": "s07.jpg",
+     "bytes": 1176607,
+     "sha256": "b5dc6764a5355400462e80ba14844c5720241431351597e21c8996396d052b0d"
+    },
+    "tex": {
+     "datei": "s07.tex",
+     "bytes": 519,
+     "sha256": "e558a78cb60b4e18c8b7b6c1b1354fc0b05c3fc53735c7c81516e41723dcc4ef"
+    },
+    "json": {
+     "datei": "s07.json",
+     "bytes": 4891,
+     "sha256": "cd76559ea7ff77d474520ec852a428128b1a0f675d5035a39fc649175cdb9770"
+    }
+   }
+  },
+  {
+   "id": "s08",
+   "beschreibung": "blanko A4, blau, Skizze",
+   "papier": "blanko",
+   "format": "A4",
+   "stift": "blau",
+   "collegeblock": false,
+   "heft": false,
+   "seed": 1136,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 2,
+   "formelzeilen": 6,
+   "physikbank": 4,
+   "bloecke": {
+    "text": 2,
+    "formel": 6,
+    "durchgestrichen": 1,
+    "skizze": 1
+   },
+   "besonderheiten": [
+    "durchgestrichen",
+    "Skizze"
+   ],
+   "jpeg_quality": 78,
+   "dateien": {
+    "jpg": {
+     "datei": "s08.jpg",
+     "bytes": 757847,
+     "sha256": "a5112b1f77c9d1c357ecbad3c421f1eadfab56ca2442a09e9b05dc514606c35a"
+    },
+    "tex": {
+     "datei": "s08.tex",
+     "bytes": 390,
+     "sha256": "a4a9e6e8079503aaad277ae08d777ca27e314ac133696f4997fcaec799f831a7"
+    },
+    "json": {
+     "datei": "s08.json",
+     "bytes": 4804,
+     "sha256": "f961b0893970a05e67f4d50742df3e59d1a21884be2859a820af50683920a5ab"
+    }
+   }
+  },
+  {
+   "id": "s09",
+   "beschreibung": "Collegeblock kariert mit Lochrand, blau",
+   "papier": "kariert",
+   "format": "A4",
+   "stift": "blau",
+   "collegeblock": true,
+   "heft": false,
+   "seed": 1153,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 3,
+   "formelzeilen": 7,
+   "physikbank": 5,
+   "bloecke": {
+    "text": 3,
+    "formel": 6,
+    "eingerahmt": 1
+   },
+   "besonderheiten": [
+    "Rahmen"
+   ],
+   "jpeg_quality": 84,
+   "dateien": {
+    "jpg": {
+     "datei": "s09.jpg",
+     "bytes": 1177738,
+     "sha256": "7d65ad7e696314ab48d35c4fb99dfb88de864ae69ce19a75c14dc411f881e521"
+    },
+    "tex": {
+     "datei": "s09.tex",
+     "bytes": 505,
+     "sha256": "5146394d15adbe0a72eccface8cab99ed3fe2aa793ae4691d1fba15dd12d41f8"
+    },
+    "json": {
+     "datei": "s09.json",
+     "bytes": 4878,
+     "sha256": "7741faffd171486594e52f08f1e713e210071406f29872502773667b5295eff7"
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "beschreibung": "Collegeblock kariert mit Lochrand, schwarz",
+   "papier": "kariert",
+   "format": "A4",
+   "stift": "schwarz",
+   "collegeblock": true,
+   "heft": false,
+   "seed": 1170,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 2,
+   "formelzeilen": 8,
+   "physikbank": 5,
+   "bloecke": {
+    "text": 2,
+    "formel": 8,
+    "durchgestrichen": 1
+   },
+   "besonderheiten": [
+    "durchgestrichen"
+   ],
+   "jpeg_quality": 78,
+   "dateien": {
+    "jpg": {
+     "datei": "s10.jpg",
+     "bytes": 812542,
+     "sha256": "706f474488004120d69d025e8d12fa809845427a731ce74f0459e6e5555e959a"
+    },
+    "tex": {
+     "datei": "s10.tex",
+     "bytes": 520,
+     "sha256": "95ab0ce091a204a1db8c679ad9aecbf314e2a868d843520b5ae1a43d805aa9e9"
+    },
+    "json": {
+     "datei": "s10.json",
+     "bytes": 5262,
+     "sha256": "a06c5e070163251fa8881a2a4e96fff550781353b8514d6df15f07e6421bdf52"
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "beschreibung": "A5-Heft kariert (Falz, Klammern), blau",
+   "papier": "kariert",
+   "format": "A5",
+   "stift": "blau",
+   "collegeblock": false,
+   "heft": true,
+   "seed": 1187,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 2,
+   "formelzeilen": 5,
+   "physikbank": 3,
+   "bloecke": {
+    "text": 2,
+    "formel": 4,
+    "eingerahmt": 1
+   },
+   "besonderheiten": [
+    "Rahmen"
+   ],
+   "jpeg_quality": 78,
+   "dateien": {
+    "jpg": {
+     "datei": "s11.jpg",
+     "bytes": 795418,
+     "sha256": "fe8ffb1e991b747977124c23de563011659e79818e9ed6a7af79d8033f20fce7"
+    },
+    "tex": {
+     "datei": "s11.tex",
+     "bytes": 393,
+     "sha256": "7ffd3f99edc5c7e77da3eb7c666eaf59c57fcea43a22efe7fc1afefece304e77"
+    },
+    "json": {
+     "datei": "s11.json",
+     "bytes": 3867,
+     "sha256": "237155d7db6ee7a6ceaf25ced9dbb6b8ea2be13fc02d05eb77266043a3392ea9"
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "beschreibung": "A5-Heft liniert, Bleistift",
+   "papier": "liniert",
+   "format": "A5",
+   "stift": "bleistift",
+   "collegeblock": false,
+   "heft": true,
+   "seed": 1204,
+   "versuch": 0,
+   "abweichungen": [],
+   "textzeilen": 2,
+   "formelzeilen": 5,
+   "physikbank": 3,
+   "bloecke": {
+    "text": 2,
+    "formel": 5
+   },
+   "besonderheiten": [],
+   "jpeg_quality": 90,
+   "dateien": {
+    "jpg": {
+     "datei": "s12.jpg",
+     "bytes": 1071495,
+     "sha256": "79820bd048449ad1fc2c47f6d8f9e81ae0d21651d175ef4d9f2e3b065ef374cb"
+    },
+    "tex": {
+     "datei": "s12.tex",
+     "bytes": 339,
+     "sha256": "ac4629dca8c859eddcd5af510de234e7aeed13c497cbffe0757a4ade1a0ddc87"
+    },
+    "json": {
+     "datei": "s12.json",
+     "bytes": 3775,
+     "sha256": "40ba053f2a913e697070546803e6ccb75851de340fa7f1c79a040a1f10aa654d"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "id": "s12",
+ "quelle": "synthetisch",
+ "papier": "liniert",
+ "format": "A5",
+ "stift": "bleistift",
+ "collegeblock": false,
+ "heft": true,
+ "randlinie": false,
+ "effekte": {
+  "photo_size": [
+   2400,
+   3200
+  ],
+  "sheet_scale": 0.88,
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "perspective": 0.03,
+  "rotation_deg": 1.2,
+  "shadow": 0.2,
+  "light_gradient": 0.15,
+  "vignette": 0.2,
+  "color_cast": 0.04,
+  "brightness": 1.04,
+  "blur_sigma": 0.6,
+  "motion_blur": 0.0,
+  "noise": 2.0,
+  "sharpen": 0.3,
+  "jpeg_quality": 90,
+  "lens_k1": 0.0,
+  "background": "grau",
+  "sheet_shadow": 0.35,
+  "index_tightness": 0.0,
+  "hintergrund_gewaehlt": "grau"
+ },
+ "bloecke": [
+  {
+   "typ": "text",
+   "latex": "Ableitung nach $r$ ergibt",
+   "herkunft": "text",
+   "bbox_flach": [
+    144,
+    286,
+    866,
+    371
+   ],
+   "quad_foto": [
+    [
+     393.8,
+     498.5
+    ],
+    [
+     1207.0,
+     514.2
+    ],
+    [
+     1204.9,
+     609.1
+    ],
+    [
+     391.7,
+     593.6
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "F_{ab}=\\partial_{a}A_{b}-\\partial_{b}A_{a}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    266,
+    503,
+    828,
+    571
+   ],
+   "quad_foto": [
+    [
+     526.1,
+     743.7
+    ],
+    [
+     1158.9,
+     755.7
+    ],
+    [
+     1157.2,
+     831.6
+    ],
+    [
+     524.5,
+     819.7
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "r_{+}+r_{-}=2M",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    459,
+    711,
+    902,
+    780
+   ],
+   "quad_foto": [
+    [
+     738.5,
+     980.2
+    ],
+    [
+     1237.0,
+     989.4
+    ],
+    [
+     1235.3,
+     1066.4
+    ],
+    [
+     736.9,
+     1057.2
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\chi^{b}\\nabla_{b}\\chi^{a}=\\kappa\\chi^{a}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    466,
+    1009,
+    934,
+    1098
+   ],
+   "quad_foto": [
+    [
+     739.2,
+     1313.0
+    ],
+    [
+     1265.7,
+     1322.6
+    ],
+    [
+     1263.5,
+     1421.8
+    ],
+    [
+     737.1,
+     1412.3
+    ]
+   ]
+  },
+  {
+   "typ": "text",
+   "latex": "Zweite Strukturgleichung:",
+   "herkunft": "text",
+   "bbox_flach": [
+    165,
+    1226,
+    1061,
+    1306
+   ],
+   "quad_foto": [
+    [
+     395.1,
+     1549.0
+    ],
+    [
+     1403.0,
+     1567.0
+    ],
+    [
+     1401.0,
+     1656.2
+    ],
+    [
+     393.3,
+     1638.3
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\tau=\\frac{(\\alpha\\Delta t)}{\\Delta x^{2}}",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    474,
+    1495,
+    865,
+    1665
+   ],
+   "quad_foto": [
+    [
+     736.6,
+     1855.2
+    ],
+    [
+     1176.2,
+     1862.9
+    ],
+    [
+     1172.0,
+     2052.3
+    ],
+    [
+     732.5,
+     2044.7
+    ]
+   ],
+   "quelle_id": "6fac761bf79cb7fc"
+  },
+  {
+   "typ": "formel",
+   "latex": "f_{r}(e^{i\\theta})=f(re^{i\\theta})",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    633,
+    1845,
+    952,
+    1929
+   ],
+   "quad_foto": [
+    [
+     906.9,
+     2248.3
+    ],
+    [
+     1265.3,
+     2254.4
+    ],
+    [
+     1263.3,
+     2347.9
+    ],
+    [
+     904.9,
+     2341.8
+    ]
+   ],
+   "quelle_id": "c4fe4924aabf85b0"
+  }
+ ],
+ "blatt_ecken_foto": [
+  [
+   238.1,
+   175.4
+  ],
+  [
+   2236.8,
+   214.7
+  ],
+  [
+   2172.3,
+   3020.0
+  ],
+  [
+   178.9,
+   2988.1
+  ]
+ ],
+ "foto_groesse": [
+  2400,
+  3200
+ ],
+ "blatt_groesse_px": [
+  1776,
+  2520
+ ],
+ "px_pro_mm": 12.0,
+ "x_hoehe_px": 33.13,
+ "homographie_flach_zu_foto": [
+  [
+   1.12868883,
+   -0.02329792,
+   238.09613037
+  ],
+  [
+   0.02244148,
+   1.11939031,
+   175.39082336
+  ],
+  [
+   1.47e-06,
+   1.08e-06,
+   1.0
+  ]
+ ],
+ "seed": 1204,
+ "generator": "notiz2paper.synth 0.1",
+ "lizenz": "Handschrift abgeleitet aus MathWriting (Google, 2024), CC BY-NC-SA 4.0, https://github.com/google-research/google-research/tree/master/mathwriting"
+}

@@ -1,0 +1,412 @@
+{
+ "id": "s03",
+ "quelle": "synthetisch",
+ "papier": "kariert",
+ "format": "A4",
+ "stift": "bleistift",
+ "collegeblock": false,
+ "heft": false,
+ "randlinie": false,
+ "effekte": {
+  "photo_size": [
+   2400,
+   3200
+  ],
+  "sheet_scale": 0.88,
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "perspective": 0.035,
+  "rotation_deg": 4.5,
+  "shadow": 0.2,
+  "light_gradient": 0.15,
+  "vignette": 0.2,
+  "color_cast": 0.04,
+  "brightness": 1.03,
+  "blur_sigma": 0.7,
+  "motion_blur": 0.0,
+  "noise": 2.5,
+  "sharpen": 0.3,
+  "jpeg_quality": 90,
+  "lens_k1": 0.0,
+  "background": "holz_dunkel",
+  "sheet_shadow": 0.35,
+  "index_tightness": 0.0,
+  "hintergrund_gewaehlt": "holz_dunkel",
+  "jpeg_quality_datei": 81
+ },
+ "bloecke": [
+  {
+   "typ": "text",
+   "latex": "Vergleiche Wald, Kapitel 12.",
+   "herkunft": "text",
+   "bbox_flach": [
+    180,
+    231,
+    1018,
+    317
+   ],
+   "quad_foto": [
+    [
+     447.9,
+     319.7
+    ],
+    [
+     1106.6,
+     372.9
+    ],
+    [
+     1100.7,
+     440.1
+    ],
+    [
+     442.0,
+     386.8
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "k^{b}\\nabla_{b}k^{a}=0",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    1106,
+    467,
+    1534,
+    548
+   ],
+   "quad_foto": [
+    [
+     1159.7,
+     563.0
+    ],
+    [
+     1497.6,
+     590.6
+    ],
+    [
+     1492.0,
+     654.0
+    ],
+    [
+     1154.1,
+     626.3
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "k^{b}\\partial_{b}k^{a}=\\kappa k^{a}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    1053,
+    710,
+    1523,
+    788
+   ],
+   "quad_foto": [
+    [
+     1101.1,
+     749.5
+    ],
+    [
+     1472.1,
+     780.0
+    ],
+    [
+     1466.6,
+     841.0
+    ],
+    [
+     1095.7,
+     810.4
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "w^{a}=\\omega^{a}{}_{b}v^{b}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    269,
+    948,
+    683,
+    1029
+   ],
+   "quad_foto": [
+    [
+     468.6,
+     884.1
+    ],
+    [
+     793.5,
+     911.1
+    ],
+    [
+     788.0,
+     974.3
+    ],
+    [
+     463.1,
+     947.2
+    ]
+   ]
+  },
+  {
+   "typ": "text",
+   "latex": "Das ist die Smarr-Formel für Kerr.",
+   "herkunft": "text",
+   "bbox_flach": [
+    182,
+    1128,
+    1277,
+    1198
+   ],
+   "quad_foto": [
+    [
+     388.1,
+     1018.6
+    ],
+    [
+     1248.8,
+     1090.6
+    ],
+    [
+     1244.0,
+     1145.3
+    ],
+    [
+     383.4,
+     1073.1
+    ]
+   ]
+  },
+  {
+   "typ": "durchgestrichen",
+   "latex": "Indizes werden mit $g_{ab}$ gezogen.",
+   "herkunft": "text",
+   "bbox_flach": [
+    187,
+    1313,
+    1209,
+    1394
+   ],
+   "quad_foto": [
+    [
+     379.4,
+     1162.9
+    ],
+    [
+     1182.4,
+     1230.6
+    ],
+    [
+     1176.8,
+     1293.8
+    ],
+    [
+     373.9,
+     1225.9
+    ]
+   ],
+   "inhalt": "text",
+   "art": "linie"
+  },
+  {
+   "typ": "formel",
+   "latex": "g_{DS}=\\frac{\\partial I_{DS}}{\\partial V_{DS}}",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    389,
+    1557,
+    768,
+    1753
+   ],
+   "quad_foto": [
+    [
+     521.0,
+     1366.2
+    ],
+    [
+     818.5,
+     1391.5
+    ],
+    [
+     805.0,
+     1544.3
+    ],
+    [
+     507.6,
+     1518.7
+    ]
+   ],
+   "quelle_id": "109648cb8168780d"
+  },
+  {
+   "typ": "formel",
+   "latex": "\\epsilon_{abc}\\in\\Sigma_{t}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    325,
+    1927,
+    637,
+    1991
+   ],
+   "quad_foto": [
+    [
+     445.6,
+     1649.8
+    ],
+    [
+     690.2,
+     1670.9
+    ],
+    [
+     685.8,
+     1720.7
+    ],
+    [
+     441.2,
+     1699.6
+    ]
+   ]
+  },
+  {
+   "typ": "text",
+   "latex": "Der Term verschwindet, weil $\\xi^{a}$ Killing ist.",
+   "herkunft": "text",
+   "bbox_flach": [
+    186,
+    2083,
+    1477,
+    2175
+   ],
+   "quad_foto": [
+    [
+     326.1,
+     1761.7
+    ],
+    [
+     1340.5,
+     1849.8
+    ],
+    [
+     1334.1,
+     1921.6
+    ],
+    [
+     319.8,
+     1833.2
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "l_{e}=m_{0}\\omega_{e}r_{e}^{2}=\\hbar/2",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    1050,
+    2323,
+    1467,
+    2422
+   ],
+   "quad_foto": [
+    [
+     987.5,
+     2007.6
+    ],
+    [
+     1315.9,
+     2036.4
+    ],
+    [
+     1309.1,
+     2113.6
+    ],
+    [
+     980.6,
+     2084.7
+    ]
+   ],
+   "quelle_id": "3b194c28d353691e"
+  },
+  {
+   "typ": "formel",
+   "latex": "M=2\\Omega_{H}J+\\frac{\\kappa A}{4\\pi}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    384,
+    2578,
+    959,
+    2757
+   ],
+   "quad_foto": [
+    [
+     447.3,
+     2160.0
+    ],
+    [
+     898.4,
+     2199.9
+    ],
+    [
+     886.0,
+     2339.2
+    ],
+    [
+     435.1,
+     2299.0
+    ]
+   ]
+  }
+ ],
+ "blatt_ecken_foto": [
+  [
+   322.6,
+   128.4
+  ],
+  [
+   2312.7,
+   287.5
+  ],
+  [
+   2062.5,
+   3079.9
+  ],
+  [
+   80.0,
+   2898.1
+  ]
+ ],
+ "foto_groesse": [
+  2400,
+  3200
+ ],
+ "blatt_groesse_px": [
+  2520,
+  3564
+ ],
+ "px_pro_mm": 12.0,
+ "x_hoehe_px": 35.15,
+ "homographie_flach_zu_foto": [
+  [
+   0.78211164,
+   -0.06800804,
+   322.62609863
+  ],
+  [
+   0.06222321,
+   0.77942974,
+   128.36114502
+  ],
+  [
+   -3.29e-06,
+   7.9e-07,
+   1.0
+  ]
+ ],
+ "seed": 1051,
+ "generator": "notiz2paper.synth 0.1",
+ "lizenz": "Handschrift abgeleitet aus MathWriting (Google, 2024), CC BY-NC-SA 4.0, https://github.com/google-research/google-research/tree/master/mathwriting"
+}

@@ -1,0 +1,294 @@
+{
+ "id": "s11",
+ "quelle": "synthetisch",
+ "papier": "kariert",
+ "format": "A5",
+ "stift": "blau",
+ "collegeblock": false,
+ "heft": true,
+ "randlinie": false,
+ "effekte": {
+  "photo_size": [
+   2400,
+   3200
+  ],
+  "sheet_scale": 0.88,
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "perspective": 0.04,
+  "rotation_deg": -4.0,
+  "shadow": 0.35,
+  "light_gradient": 0.15,
+  "vignette": 0.2,
+  "color_cast": 0.04,
+  "brightness": 0.97,
+  "blur_sigma": 0.7,
+  "motion_blur": 0.0,
+  "noise": 2.5,
+  "sharpen": 0.3,
+  "jpeg_quality": 90,
+  "lens_k1": 0.0,
+  "background": "holz_hell",
+  "sheet_shadow": 0.35,
+  "index_tightness": 0.0,
+  "hintergrund_gewaehlt": "holz_hell",
+  "jpeg_quality_datei": 78
+ },
+ "bloecke": [
+  {
+   "typ": "text",
+   "latex": "Also ist das Integral unabhängig von $S$.",
+   "herkunft": "text",
+   "bbox_flach": [
+    163,
+    223,
+    1613,
+    321
+   ],
+   "quad_foto": [
+    [
+     276.4,
+     523.0
+    ],
+    [
+     1930.6,
+     382.8
+    ],
+    [
+     1938.6,
+     494.0
+    ],
+    [
+     284.3,
+     630.6
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\frac{x^{2}+y^{2}}{r^{2}+a^{2}}+\\frac{z^{2}}{r^{2}}=1",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    510,
+    449,
+    1163,
+    676
+   ],
+   "quad_foto": [
+    [
+     681.0,
+     740.3
+    ],
+    [
+     1424.2,
+     681.0
+    ],
+    [
+     1442.8,
+     935.6
+    ],
+    [
+     699.5,
+     991.2
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\omega_{H}^{2}=\\omega_{p}^{2}+\\omega_{c}^{2}",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    632,
+    801,
+    1084,
+    944
+   ],
+   "quad_foto": [
+    [
+     847.0,
+     1119.5
+    ],
+    [
+     1361.9,
+     1082.4
+    ],
+    [
+     1373.6,
+     1242.4
+    ],
+    [
+     858.6,
+     1277.9
+    ]
+   ],
+   "quelle_id": "486f221d772a8bb7"
+  },
+  {
+   "typ": "text",
+   "latex": "Der Vektor $k^{a}$ ist geodätisch.",
+   "herkunft": "text",
+   "bbox_flach": [
+    177,
+    1063,
+    1336,
+    1164
+   ],
+   "quad_foto": [
+    [
+     360.1,
+     1443.5
+    ],
+    [
+     1675.0,
+     1356.2
+    ],
+    [
+     1683.3,
+     1469.8
+    ],
+    [
+     368.3,
+     1554.2
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\phi=\\frac{2M}{r}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    391,
+    1303,
+    684,
+    1499
+   ],
+   "quad_foto": [
+    [
+     617.4,
+     1692.0
+    ],
+    [
+     946.6,
+     1671.8
+    ],
+    [
+     962.6,
+     1889.0
+    ],
+    [
+     633.3,
+     1907.7
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "|\\Phi_{\\alpha_{1}}^{[2..N]}\\rangle",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    266,
+    1655,
+    520,
+    1773
+   ],
+   "quad_foto": [
+    [
+     506.8,
+     2086.8
+    ],
+    [
+     790.4,
+     2071.6
+    ],
+    [
+     800.0,
+     2201.8
+    ],
+    [
+     516.4,
+     2216.3
+    ]
+   ],
+   "quelle_id": "82b74a859910b1b6"
+  },
+  {
+   "typ": "eingerahmt",
+   "latex": "\\nabla_{a}\\nabla_{b}\\xi_{c}=-R_{bca}{}^{d}\\xi_{d}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    437,
+    1924,
+    1276,
+    2082
+   ],
+   "quad_foto": [
+    [
+     719.3,
+     2372.7
+    ],
+    [
+     1675.6,
+     2327.1
+    ],
+    [
+     1688.5,
+     2504.2
+    ],
+    [
+     732.1,
+     2546.6
+    ]
+   ]
+  }
+ ],
+ "blatt_ecken_foto": [
+  [
+   78.8,
+   294.1
+  ],
+  [
+   2105.0,
+   112.6
+  ],
+  [
+   2311.6,
+   2974.4
+  ],
+  [
+   283.2,
+   3045.1
+  ]
+ ],
+ "foto_groesse": [
+  2400,
+  3200
+ ],
+ "blatt_groesse_px": [
+  1776,
+  2520
+ ],
+ "px_pro_mm": 12.0,
+ "x_hoehe_px": 37.49,
+ "homographie_flach_zu_foto": [
+  [
+   1.09502693,
+   0.08141153,
+   78.80303192
+  ],
+  [
+   -0.10465025,
+   1.09506833,
+   294.08761597
+  ],
+  [
+   -2.177e-05,
+   1.12e-06,
+   1.0
+  ]
+ ],
+ "seed": 1187,
+ "generator": "notiz2paper.synth 0.1",
+ "lizenz": "Handschrift abgeleitet aus MathWriting (Google, 2024), CC BY-NC-SA 4.0, https://github.com/google-research/google-research/tree/master/mathwriting"
+}

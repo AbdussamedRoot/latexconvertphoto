@@ -41,6 +41,7 @@ class Paper:
     cols: list[float] = field(default_factory=list)   # x der Rasterlinien (kariert)
     pitch: float = 0.0               # Zeilen-/Kästchenabstand px (0 = blanko)
     info: dict = field(default_factory=dict)
+    alpha: Optional[np.ndarray] = None   # Blatt-Deckung (Löcher = 0), None = überall 1
 
     @property
     def size(self) -> tuple[int, int]:
@@ -174,14 +175,16 @@ def make_paper(spec: PaperSpec, rng: np.random.Generator) -> Paper:
         writable = (int(x0), int(rng.uniform(14, 22) * s), int(W - rng.uniform(12, 18) * s),
                     int(H - rng.uniform(14, 20) * s))
 
+    alpha = None
     if spec.holes:
-        _punch_holes(img, s, rng, info)
+        alpha = _punch_holes(img, s, rng, info)
     if spec.heft:
         _heft_fold(img, s, rng, info)
-    return Paper(image=img, spec=spec, writable=writable, rows=rows, cols=cols, pitch=pitch, info=info)
+    return Paper(image=img, spec=spec, writable=writable, rows=rows, cols=cols, pitch=pitch, info=info,
+                 alpha=alpha)
 
 
-def _punch_holes(img: np.ndarray, s: float, rng: np.random.Generator, info: dict) -> None:
+def _punch_holes(img: np.ndarray, s: float, rng: np.random.Generator, info: dict) -> np.ndarray:
     """Collegeblock: 4-fach-Lochung (Ø 6 mm, Abstand 80 mm) + Mikroperforation links."""
     H, W = img.shape[:2]
     hmm = H / s
@@ -192,6 +195,8 @@ def _punch_holes(img: np.ndarray, s: float, rng: np.random.Generator, info: dict
     under = np.array([rng.uniform(0.84, 0.9)] * 3, np.float32)  # darunterliegendes Blatt (im Schatten)
     yy, xx = np.mgrid[0:H, 0:int(cx + r + 6)].astype(np.float32)
     sub = img[:, :int(cx + r + 6)]
+    alpha = np.ones((H, W), np.float32)
+    asub = alpha[:, :int(cx + r + 6)]
     for cmm in centers:
         cy = cmm * s
         d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
@@ -204,6 +209,7 @@ def _punch_holes(img: np.ndarray, s: float, rng: np.random.Generator, info: dict
         rim = np.clip(1.0 - np.abs(d - r) / 1.2, 0, 1) * 0.25
         sub[:] = sub * (1 - inside[..., None]) + hole_col * inside[..., None]
         sub *= (1 - rim[..., None])
+        np.minimum(asub, 1.0 - inside, out=asub)
     # Perforation: feine Schlitze
     px = rng.uniform(4.0, 5.5) * s
     step = rng.uniform(1.0, 1.4) * s
@@ -216,6 +222,7 @@ def _punch_holes(img: np.ndarray, s: float, rng: np.random.Generator, info: dict
     img[:, :int(px)] *= 0.985
     info["loecher_mm"] = [round(c, 1) for c in centers]
     info["perforation_x"] = px
+    return alpha
 
 
 def _heft_fold(img: np.ndarray, s: float, rng: np.random.Generator, info: dict) -> None:

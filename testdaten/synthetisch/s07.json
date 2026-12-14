@@ -1,0 +1,381 @@
+{
+ "id": "s07",
+ "quelle": "synthetisch",
+ "papier": "blanko",
+ "format": "A4",
+ "stift": "schwarz",
+ "collegeblock": false,
+ "heft": false,
+ "randlinie": false,
+ "effekte": {
+  "photo_size": [
+   2400,
+   3200
+  ],
+  "sheet_scale": 0.88,
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "perspective": 0.055,
+  "rotation_deg": 0.8,
+  "shadow": 0.4,
+  "light_gradient": 0.15,
+  "vignette": 0.2,
+  "color_cast": 0.04,
+  "brightness": 0.97,
+  "blur_sigma": 0.8,
+  "motion_blur": 0.0,
+  "noise": 2.5,
+  "sharpen": 0.3,
+  "jpeg_quality": 90,
+  "lens_k1": 0.0,
+  "background": "grau",
+  "sheet_shadow": 0.35,
+  "index_tightness": 0.0,
+  "hintergrund_gewaehlt": "grau",
+  "jpeg_quality_datei": 84
+ },
+ "bloecke": [
+  {
+   "typ": "text",
+   "latex": "Wir schreiben die Metrik in der Form",
+   "herkunft": "text",
+   "bbox_flach": [
+    212,
+    262,
+    1515,
+    336
+   ],
+   "quad_foto": [
+    [
+     418.7,
+     366.5
+    ],
+    [
+     1413.9,
+     378.7
+    ],
+    [
+     1412.9,
+     436.2
+    ],
+    [
+     417.2,
+     423.3
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "\\Omega_{H}=\\frac{a}{r_{+}^{2}+a^{2}}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    1009,
+    492,
+    1480,
+    680
+   ],
+   "quad_foto": [
+    [
+     1020.8,
+     551.9
+    ],
+    [
+     1383.8,
+     557.2
+    ],
+    [
+     1381.3,
+     703.8
+    ],
+    [
+     1017.8,
+     697.9
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "(\\rho,\\rho\\dot{q}_{i},\\rho\\dot{p}_{i})",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    273,
+    828,
+    625,
+    927
+   ],
+   "quad_foto": [
+    [
+     453.8,
+     802.9
+    ],
+    [
+     721.4,
+     807.7
+    ],
+    [
+     719.7,
+     884.6
+    ],
+    [
+     451.9,
+     879.5
+    ]
+   ],
+   "quelle_id": "44cdbe29819250ff"
+  },
+  {
+   "typ": "text",
+   "latex": "Erste Strukturgleichung von Cartan:",
+   "herkunft": "text",
+   "bbox_flach": [
+    221,
+    1021,
+    1428,
+    1118
+   ],
+   "quad_foto": [
+    [
+     410.7,
+     951.5
+    ],
+    [
+     1336.4,
+     969.9
+    ],
+    [
+     1335.1,
+     1046.0
+    ],
+    [
+     408.8,
+     1026.7
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "g_{ab}=\\eta_{ab}+\\phi k_{a}k_{b}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    235,
+    1251,
+    843,
+    1323
+   ],
+   "quad_foto": [
+    [
+     416.8,
+     1130.2
+    ],
+    [
+     881.1,
+     1140.5
+    ],
+    [
+     879.9,
+     1196.8
+    ],
+    [
+     415.3,
+     1186.2
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "M=2\\int_{\\Sigma_{t}}(T_{ab}-\\frac{1}{2}Tg_{ab})n^{a}\\xi^{b}dV",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    405,
+    1476,
+    1521,
+    1652
+   ],
+   "quad_foto": [
+    [
+     541.8,
+     1308.5
+    ],
+    [
+     1402.7,
+     1329.6
+    ],
+    [
+     1400.4,
+     1468.7
+    ],
+    [
+     538.5,
+     1446.0
+    ]
+   ]
+  },
+  {
+   "typ": "eingerahmt",
+   "latex": "\\nabla_{a}\\nabla_{b}\\xi_{c}=-R_{bca}{}^{d}\\xi_{d}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    835,
+    1818,
+    1581,
+    1950
+   ],
+   "quad_foto": [
+    [
+     865.5,
+     1585.4
+    ],
+    [
+     1445.1,
+     1601.6
+    ],
+    [
+     1443.4,
+     1706.5
+    ],
+    [
+     863.3,
+     1689.4
+    ]
+   ]
+  },
+  {
+   "typ": "text",
+   "latex": "Das ist die Smarr-Formel für Kerr.",
+   "herkunft": "text",
+   "bbox_flach": [
+    214,
+    2033,
+    1409,
+    2112
+   ],
+   "quad_foto": [
+    [
+     385.3,
+     1740.6
+    ],
+    [
+     1307.7,
+     1768.4
+    ],
+    [
+     1306.6,
+     1831.3
+    ],
+    [
+     383.7,
+     1802.7
+    ]
+   ]
+  },
+  {
+   "typ": "formel",
+   "latex": "W\\sim\\omega^{4}/m^{3}\\gamma^{4}",
+   "herkunft": "mathwriting",
+   "bbox_flach": [
+    421,
+    2265,
+    840,
+    2356
+   ],
+   "quad_foto": [
+    [
+     539.1,
+     1928.2
+    ],
+    [
+     861.9,
+     1938.7
+    ],
+    [
+     860.3,
+     2010.9
+    ],
+    [
+     537.4,
+     2000.1
+    ]
+   ],
+   "quelle_id": "57fff0c54dc7098e"
+  },
+  {
+   "typ": "formel",
+   "latex": "e^{a}=e^{a}{}_{\\mu}dx^{\\mu}",
+   "herkunft": "physikbank",
+   "bbox_flach": [
+    1223,
+    2501,
+    1619,
+    2583
+   ],
+   "quad_foto": [
+    [
+     1155.8,
+     2136.5
+    ],
+    [
+     1466.1,
+     2147.4
+    ],
+    [
+     1465.1,
+     2213.2
+    ],
+    [
+     1154.5,
+     2202.0
+    ]
+   ]
+  }
+ ],
+ "blatt_ecken_foto": [
+  [
+   264.5,
+   164.5
+  ],
+  [
+   2201.3,
+   183.2
+  ],
+  [
+   2173.2,
+   3039.0
+  ],
+  [
+   190.0,
+   2947.8
+  ]
+ ],
+ "foto_groesse": [
+  2400,
+  3200
+ ],
+ "blatt_groesse_px": [
+  2520,
+  3564
+ ],
+ "px_pro_mm": 12.0,
+ "x_hoehe_px": 34.55,
+ "homographie_flach_zu_foto": [
+  [
+   0.74702079,
+   -0.02218207,
+   264.52770996
+  ],
+  [
+   0.00563199,
+   0.76129694,
+   164.45045471
+  ],
+  [
+   -9.78e-06,
+   -6.67e-06,
+   1.0
+  ]
+ ],
+ "seed": 1119,
+ "generator": "notiz2paper.synth 0.1",
+ "lizenz": "Handschrift abgeleitet aus MathWriting (Google, 2024), CC BY-NC-SA 4.0, https://github.com/google-research/google-research/tree/master/mathwriting"
+}
