@@ -37,10 +37,22 @@ def test_spans_expand_to_balanced_braces():
     assert r.level == "mehrheit"
 
 
-def test_span_with_command_args_covers_command():
+def test_spans_stay_inside_arguments():
     r = consensus([r"\frac{a}{b}", r"\frac{c}{d}", r"\frac{a}{b}"])
-    (part, alts), = _marked(r)
-    assert part == r"\frac{a}{b}" and alts == [r"\frac{c}{d}"]
+    assert _marked(r) == [("a", ["c"]), ("b", ["d"])]
+
+
+def test_expand_span_over_several_arguments_takes_command():
+    from notiz2paper.latex.consensus import expand_math_span
+    t = r"x + \frac{a}{b} = c"
+    s, e = expand_math_span(t, t.index("a"), t.index("b") + 1)
+    assert t[s:e] == r"\frac{a}{b}"
+    t = r"x^a b"
+    s, e = expand_math_span(t, t.index("a"), len(t))
+    assert t[s:e] == "x^a b"
+    t = r"\left( a + b \right) c"
+    s, e = expand_math_span(t, t.index("b"), t.index("c") + 1)
+    assert t[s:e] == t
 
 
 def test_insertion_and_deletion():

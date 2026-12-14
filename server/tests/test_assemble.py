@@ -64,3 +64,11 @@ def test_standalone_document_compiles(tmp_path):
                        cwd=tmp_path, capture_output=True, text=True, timeout=120)
     assert p.returncode == 0, p.stdout[-2000:]
     assert (tmp_path / "t.pdf").exists()
+
+
+def test_convert_markers_text_mode_wraps_math_readings():
+    s = convert_markers(r"Der Vektor \unsicher{v}{\nu} ist $\unsicher{\xi}{\zeta}^{a}$.", text_mode=True)
+    assert r"\nzpunsicher{v}{$\nu$}" in s
+    assert r"$\nzpunsicher{\xi}{\zeta}^{a}$" in s
+    nested = convert_markers(r"a \unsicher{\unleserlich}{x}", text_mode=False)
+    assert r"\nzpunsicher{\nzpunleserlich }{x}" in nested

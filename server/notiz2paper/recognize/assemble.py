@@ -23,10 +23,62 @@ N2P_PREAMBLE = r"""% --- Notiz2Paper: Markierungen für unsichere Stellen ---
 _REL = re.compile(r"(?<![\\{])(=|\\leq|\\geq|\\approx|\\equiv|<|>)")
 
 
-def convert_markers(latex: str) -> str:
-    s = latex.replace("\\unleserlich", "\\nzpunleserlich ")
-    s = s.replace("\\unsicher", "\\nzpunsicher")
-    return s
+def _brace_arg(s: str, i: int) -> tuple[str, int] | None:
+    """Liest ein {…}-Argument ab Position i (Leerzeichen davor erlaubt); (Inhalt, Ende) oder None."""
+    while i < len(s) and s[i] == " ":
+        i += 1
+    if i >= len(s) or s[i] != "{":
+        return None
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] == "{" and (j == 0 or s[j - 1] != "\\"):
+            depth += 1
+        elif s[j] == "}" and s[j - 1] != "\\":
+            depth -= 1
+            if depth == 0:
+                return s[i + 1:j], j + 1
+    return None
+
+
+_MATHY = re.compile(r"\\[A-Za-z]+|[\^_]")
+
+
+def convert_markers(latex: str, *, text_mode: bool = False) -> str:
+    """\\unleserlich → \\nzpunleserlich, \\unsicher{a}{b} → \\nzpunsicher{a}{b}.
+
+    Im Text-Modus werden Lesarten mit Mathe-Befehlen (außerhalb von $…$) in $…$ gesetzt,
+    damit das Dokument auch dann kompiliert, wenn eine Lesart z. B. ``\\nu`` ist.
+    """
+    out: list[str] = []
+    i, in_math = 0, False
+    s = latex
+    while i < len(s):
+        if s[i] == "$" and (i == 0 or s[i - 1] != "\\"):
+            in_math = not in_math
+            out.append("$")
+            i += 1
+            continue
+        if s.startswith("\\unleserlich", i):
+            out.append("\\nzpunleserlich ")
+            i += len("\\unleserlich")
+            continue
+        if s.startswith("\\unsicher", i) and not s[i + len("\\unsicher"):i + len("\\unsicher") + 1].isalpha():
+            a = _brace_arg(s, i + len("\\unsicher"))
+            b = _brace_arg(s, a[1]) if a else None
+            if a and b:
+                x, y = convert_markers(a[0], text_mode=False), convert_markers(b[0], text_mode=False)
+                if text_mode and not in_math:
+                    x = f"${x}$" if _MATHY.search(x) else x
+                    y = f"${y}$" if _MATHY.search(y) else y
+                out.append("\\nzpunsicher{" + x + "}{" + y + "}")
+                i = b[1]
+                continue
+            out.append("\\nzpunsicher")
+            i += len("\\unsicher")
+            continue
+        out.append(s[i])
+        i += 1
+    return "".join(out)
 
 
 def _align_line(latex: str) -> str:
@@ -85,7 +137,7 @@ def page_to_tex(items: list[Item], *, label: Optional[str] = None, numbered: boo
             i += 1
             continue
         if it.kind in ("text",):
-            line = convert_markers(it.latex)
+            line = convert_markers(it.latex, text_mode=True)
             text_buf.append(line + (f" {tag}" if tag else ""))
             if _has_illegible([it]):
                 text_buf.append("\\todo{unleserlich}")
@@ -93,7 +145,7 @@ def page_to_tex(items: list[Item], *, label: Optional[str] = None, numbered: boo
             continue
         if it.kind == "randnotiz":
             flush_text()
-            out.append(f"\\marginpar{{\\footnotesize {convert_markers(it.latex)}}}{tag}")
+            out.append(f"\\marginpar{{\\footnotesize {convert_markers(it.latex, text_mode=True)}}}{tag}")
             i += 1
             continue
         # Formeln (inkl. Nebenrechnung/Einschub): Gruppen als align

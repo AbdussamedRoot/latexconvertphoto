@@ -106,7 +106,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--cache", type=Path, default=None, help="Antwort-Cache (empfohlen)")
     ap.add_argument("--modell", default="opus")
     ap.add_argument("--parallel", type=int, default=3)
-    ap.add_argument("--glossar", default="", help="Komma-getrennte LaTeX-Symbole für den Prompt")
+    ap.add_argument("--glossar", default="", help="Komma-getrennte LaTeX-Symbole für den Prompt oder 'standard' (Projekt-Glossar)")
     ap.add_argument("--aus", type=Path, default=None, help="Ordner für Bericht + Details")
     args = ap.parse_args(argv)
 
@@ -125,7 +125,11 @@ def main(argv: Optional[list[str]] = None) -> int:
         backend = ClaudeCodeBackend(max_parallel=args.parallel, log=log)
     if args.cache:
         backend = CachedBackend(backend, args.cache)
-    glossary = [g.strip() for g in args.glossar.split(",") if g.strip()]
+    if args.glossar.strip().lower() == "standard":
+        from ..profile.glossary import Glossary
+        glossary = Glossary.default().for_prompt()
+    else:
+        glossary = [g.strip() for g in args.glossar.split(",") if g.strip()]
     base = PipelineConfig(model=args.modell, glossary=glossary)
 
     t0 = time.time()
