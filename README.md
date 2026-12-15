@@ -59,7 +59,20 @@ pip install -e .
 n2p doctor
 ```
 
-**macOS/Linux:**
+**Linux/macOS** (am einfachsten mit den beiden Skripten im Ordner `server`):
+
+```bash
+cd latexconvertphoto/server
+bash einrichten.sh
+```
+
+`einrichten.sh` legt die Python-Umgebung `.venv` an, installiert alles und prüft die Installation. Meldet es, dass `venv` fehlt, führe unter Ubuntu `sudo apt install python3-venv` aus und starte das Skript noch einmal. Den Server startest du danach jedes Mal mit:
+
+```bash
+bash start.sh
+```
+
+Lieber von Hand? Dann geht es so:
 
 ```bash
 cd latexconvertphoto/server
@@ -68,6 +81,10 @@ source .venv/bin/activate
 pip install -e .
 n2p doctor
 ```
+
+Den Befehl `n2p` gibt es nur in dieser Umgebung. In jedem neuen Terminal also erst `source .venv/bin/activate` ausführen, oder gleich `bash start.sh` verwenden.
+
+Tipp: Lade den Code am besten mit `git clone` statt als ZIP herunter (`sudo apt install git`). Updates holst du dann einfach mit `git pull` im Ordner `latexconvertphoto`.
 
 `n2p doctor` prüft, ob Python-Pakete, LaTeX und Claude Code gefunden werden. Mit `n2p doctor --test-aufruf` probierst du zusätzlich eine echte, kleine Erkennung aus.
 
@@ -79,7 +96,7 @@ Optional, für die Vorlagen von JHEP, CQG/IOP, GRG und EPJC: `n2p klassen holen 
 n2p server
 ```
 
-Beim ersten Start erzeugt der PC ein eigenes Zertifikat und zeigt einen **QR-Code**. Den scannst du gleich mit der App. Ist der QR-Code im Fenster nicht lesbar, öffne die angezeigte PNG-Datei. Unter Windows fragt die Firewall beim ersten Start nach: **„Private Netzwerke“ erlauben**.
+Unter Linux/macOS geht das auch mit `bash start.sh`. Beim ersten Start erzeugt der PC ein eigenes Zertifikat und zeigt einen **QR-Code**. Den scannst du gleich mit der App. Ist der QR-Code im Fenster nicht lesbar, öffne die angezeigte PNG-Datei. Unter Windows fragt die Firewall beim ersten Start nach: **„Private Netzwerke“ erlauben**.
 
 Ein weiteres Handy koppelst du so: Lass den Server laufen und führe in einem zweiten Fenster `n2p koppeln` aus. Gekoppelte Geräte zeigt `n2p geraete`, und mit `n2p geraete --entfernen ID` entfernst du eines.
 

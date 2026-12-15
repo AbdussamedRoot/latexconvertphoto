@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "notiz2paper"
 version = "0.1.0"
 description = "PC-Server für Notiz2Paper: Fotos handschriftlicher Physik-Notizen -> sauberes LaTeX"
-readme = "../README.md"
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.26",
