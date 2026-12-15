@@ -76,3 +76,19 @@ def test_empty_pages():
     agg = aggregate([sc])
     assert agg["fehler_erkennungsrate"] is None
     assert "–" in format_report(agg, title="leer")
+
+
+def test_aufrecht_kursiv_zaehlt_nicht():
+    from notiz2paper.eval import metrics as m
+    from notiz2paper.latex.texparse import Block
+    gt = [Block(kind="formel", latex=r"tr_{B}(\rho)=\sigma")]
+    pred = [{"kind": "formel", "latex": r"\mathrm{tr}_{B}(\rho)=\sigma", "confidence": "gruen"}]
+    assert m.score_page(pred, gt).n_exact == 1
+    # \mathrm{d} bleibt wie bisher gleich d; \mathbf ist sichtbar und zählt weiter
+    pred2 = [{"kind": "formel", "latex": r"\mathbf{tr}_{B}(\rho)=\sigma", "confidence": "gruen"}]
+    assert m.score_page(pred2, gt).n_exact == 0
+    m.UPRIGHT_TOLERANT = False
+    try:
+        assert m.score_page(pred, gt).n_exact == 0
+    finally:
+        m.UPRIGHT_TOLERANT = True

@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -153,18 +154,26 @@ def _first_tex_error(log: str) -> str:
     return "LaTeX-Fehler (unbekannt)"
 
 
+# PDFium ist nicht threadsicher: pdflatex läuft parallel, das Rastern der PDFs nacheinander.
+_PDFIUM_LOCK = threading.Lock()
+
+
 def _pdf_to_gray(pdf: Path, dpi: int) -> Optional[np.ndarray]:
     try:
         import pypdfium2 as pdfium
     except ImportError:  # pragma: no cover
         return None
-    doc = pdfium.PdfDocument(str(pdf))
-    try:
-        page = doc[0]
-        bmp = page.render(scale=dpi / 72.0, grayscale=True)
-        arr = bmp.to_numpy()
-        if arr.ndim == 3:
-            arr = arr[..., 0]
-        return np.ascontiguousarray(arr.astype(np.uint8))
-    finally:
-        doc.close()
+    with _PDFIUM_LOCK:
+        try:
+            doc = pdfium.PdfDocument(str(pdf))
+        except Exception:  # beschädigtes/leeres PDF -> als Renderfehler melden, nicht abstürzen
+            return None
+        try:
+            page = doc[0]
+            bmp = page.render(scale=dpi / 72.0, grayscale=True)
+            arr = bmp.to_numpy()
+            if arr.ndim == 3:
+                arr = arr[..., 0]
+            return np.ascontiguousarray(arr.astype(np.uint8))
+        finally:
+            doc.close()

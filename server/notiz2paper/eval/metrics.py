@@ -41,9 +41,33 @@ def _rate(err: int, n: int) -> float:
     return 0.0 if err == 0 else 1.0
 
 
+# Aufrecht (\\mathrm{tr}) oder kursiv (tr) ist auf einem Handschriftfoto nicht zu sehen. Mit True
+# zählt die Messung das nicht als Fehler (Standard). ``run_eval --streng`` schaltet das ab.
+UPRIGHT_TOLERANT = True
+
+
+def _drop_upright(toks: list[str]) -> list[str]:
+    """``\\mathrm{tr}`` -> ``tr``, wenn in der Klammer nur lateinische Einzelbuchstaben stehen."""
+    out: list[str] = []
+    i, n = 0, len(toks)
+    while i < n:
+        if toks[i] == "\\mathrm" and i + 1 < n and toks[i + 1] == "{":
+            j = i + 2
+            while j < n and len(toks[j]) == 1 and toks[j].isascii() and toks[j].isalpha():
+                j += 1
+            if j < n and toks[j] == "}" and j > i + 2:
+                out.extend(toks[i + 2:j])
+                i = j + 1
+                continue
+        out.append(toks[i])
+        i += 1
+    return out
+
+
 def _toks(latex: str, mode: str) -> list[str]:
     """Normalisierte Tokens; ``\\unsicher{a}{b}`` zählt als ``a``, ``\\unleserlich`` bleibt (Fehler)."""
-    return [t.text for t in norm_spans(latex or "", mode, resolve=True)]
+    toks = [t.text for t in norm_spans(latex or "", mode, resolve=True)]
+    return _drop_upright(toks) if UPRIGHT_TOLERANT else toks
 
 
 def _formula_lines(blocks) -> list[dict]:

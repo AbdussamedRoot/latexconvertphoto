@@ -29,6 +29,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "matplotlib>=3.8"]
 synth = ["matplotlib>=3.8"]
+# Offenes Formelmodell als Zweitmeinung (Pix2Text-MFR, ONNX). Gemessen: nicht besser, daher standardmäßig aus.
+zweitmeinung = ["onnxruntime>=1.17", "tokenizers>=0.15"]
 
 [project.scripts]
 n2p = "notiz2paper.cli:main"

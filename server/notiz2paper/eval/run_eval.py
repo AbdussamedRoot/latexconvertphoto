@@ -117,7 +117,12 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--aus", type=Path, default=None, help="Ordner für Bericht + Details")
     ap.add_argument("--modellordner", type=Path, default=None,
                     help="Ordner des lokalen Zweitmeinungs-Modells (Varianten V3+M, V3+Mv)")
+    ap.add_argument("--streng", action="store_true",
+                    help="Aufrecht/kursiv (\\mathrm{tr} gegen tr) als Fehler zählen")
     args = ap.parse_args(argv)
+    if args.streng:
+        from . import metrics as _m
+        _m.UPRIGHT_TOLERANT = False
 
     only = {s.strip() for s in args.seiten.split(",") if s.strip()} or None
     samples = load_dataset(args.daten, only)
