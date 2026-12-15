@@ -70,6 +70,11 @@ class PipelineConfig:
     label_symbols: set[str] = field(default_factory=lambda: set(DEFAULT_LABEL_SYMBOLS))
     work_dir: Optional[Path] = None             # Ausschnitte für die Prüfansicht
     detect_page: bool = True
+    # Optionale Zweitmeinung durch ein lokales, offenes Formel-Modell (siehe openmodels.py)
+    local_model: Optional[str] = None           # z. B. "pix2text-mfr-1.5"; None = aus
+    local_mode: str = "tiebreak"                # 'tiebreak': nur bei Uneinigkeit | 'vote': volle Stimme
+    local_weight: float = 0.5
+    local_model_dir: Optional[Path] = None
 
 
 @dataclass
@@ -195,6 +200,7 @@ class Pipeline:
         self.log = log or (lambda m: None)
         # Optionaler Zwischenspeicher für vorbereitete Seiten (z. B. bei mehreren Varianten)
         self.prepared_cache = prepared_cache
+        self._local = None
 
     # ---------------------------------------------------------------- öffentliche API
     def run(self, pages: list[PageInput]) -> list[PageResult]:
@@ -351,6 +357,24 @@ class Pipeline:
             dst = w.passes.setdefault(p, {})
             for uid in uids:
                 dst[uid] = got.get(uid, {"nr": uid, "typ": "leer", "latex": "", "fehlt": True})
+        if self.cfg.local_model:
+            self._run_local(works)
+
+    def _run_local(self, works: list[PageWork]) -> None:
+        """Zweitmeinung: lokales Formel-Modell liest die Formel-Ausschnitte (Bilder bleiben lokal)."""
+        from .openmodels import get_model
+        if self._local is None:
+            kw = {"model_dir": self.cfg.local_model_dir} if self.cfg.local_model_dir else {}
+            self._local = get_model(self.cfg.local_model, **kw)
+        for w in works:
+            if w.pending_stage is not None:
+                continue
+            units = [u for u in w.units if u.layout_kind in ("formel", "nebenrechnung", "einfuegung", "unbekannt")]
+            if not units:
+                continue
+            crops = [self._crop(w, u.bbox, "tight", 40.0, u.x_height) for u in units]
+            outs = self._local.recognize(crops)
+            w.passes["M"] = {u.uid: {"nr": u.uid, "typ": "formel", "latex": o} for u, o in zip(units, outs)}
 
     # ---------------------------------------------------------------- Stufe 4: Konsens
     def _decide(self, w: PageWork) -> None:
@@ -382,12 +406,22 @@ class Pipeline:
             cands = [e.get("latex", "") or "" for e in entries if e.get("typ") not in ("leer", "skizze")]
             cands = [c for c in cands if c.strip()] or [e.get("latex", "") or "" for e in entries]
             cons = consensus(cands, mode=mode) if cands else None
+            m = w.passes.get("M", {}).get(u.uid)
+            if cons is not None and m and ctype == "formel" and (m.get("latex") or "").strip() and \
+                    (self.cfg.local_mode == "vote" or cons.level == "uneinig"):
+                cons2 = consensus(cands + [m["latex"]], mode=mode,
+                                  weights=[1.0] * len(cands) + [self.cfg.local_weight])
+                if cons2.chosen_index < len(cands):          # nie den Text des lokalen Modells übernehmen
+                    if self.cfg.local_mode != "vote":
+                        cons2.level = cons.level             # Stichentscheid ändert die Ampel nicht
+                    cons = cons2
             boxed_votes = [bool(e.get("eingerahmt", False)) for e in entries] + ([u.boxed] if w.layout else [])
             boxed = sum(boxed_votes) * 2 > len(boxed_votes) if boxed_votes else False
             w.decided[u.uid] = {
                 "kind": ctype, "text": cons.text if cons else "", "cons": cons, "type_dis": type_dis,
                 "self_unsure": sum(1 for e in entries if e.get("unsicher")), "boxed": boxed,
-                "raw": {p: w.passes[p][u.uid].get("latex", "") for p in self.cfg.passes if u.uid in w.passes.get(p, {})},
+                "raw": {p: w.passes[p][u.uid].get("latex", "") for p in (*self.cfg.passes, "M")
+                        if u.uid in w.passes.get(p, {})},
             }
 
     # ---------------------------------------------------------------- Stufe 5: Prüf-Agent

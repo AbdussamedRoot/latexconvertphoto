@@ -39,6 +39,11 @@ VARIANTS: dict[str, dict] = {
     "V3": dict(passes=("A", "B", "C"), verify=False, plausibility=False),
     "V4": dict(passes=("A", "B", "C"), verify=True, plausibility=False),
     "V5": dict(passes=("A", "B", "C"), verify=True, plausibility=True),
+    # Zweitmeinung durch ein lokales, offenes Modell (Pix2Text-MFR)
+    "V3+M": dict(passes=("A", "B", "C"), verify=False, plausibility=False,
+                 local_model="pix2text-mfr-1.5", local_mode="tiebreak"),
+    "V3+Mv": dict(passes=("A", "B", "C"), verify=False, plausibility=False,
+                  local_model="pix2text-mfr-1.5", local_mode="vote"),
 }
 
 VARIANT_NAMES = {
@@ -47,6 +52,8 @@ VARIANT_NAMES = {
     "V3": "Zeilen, 3 Durchläufe + Konsens",
     "V4": "V3 + Prüf-Agent",
     "V5": "V4 + Plausibilität",
+    "V3+M": "V3 + offenes Modell als Stichentscheid",
+    "V3+Mv": "V3 + offenes Modell als volle Stimme",
 }
 
 
@@ -108,6 +115,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--parallel", type=int, default=3)
     ap.add_argument("--glossar", default="", help="Komma-getrennte LaTeX-Symbole für den Prompt oder 'standard' (Projekt-Glossar)")
     ap.add_argument("--aus", type=Path, default=None, help="Ordner für Bericht + Details")
+    ap.add_argument("--modellordner", type=Path, default=None,
+                    help="Ordner des lokalen Zweitmeinungs-Modells (Varianten V3+M, V3+Mv)")
     args = ap.parse_args(argv)
 
     only = {s.strip() for s in args.seiten.split(",") if s.strip()} or None
@@ -130,7 +139,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         glossary = Glossary.default().for_prompt()
     else:
         glossary = [g.strip() for g in args.glossar.split(",") if g.strip()]
-    base = PipelineConfig(model=args.modell, glossary=glossary)
+    base = PipelineConfig(model=args.modell, glossary=glossary, local_model_dir=args.modellordner)
 
     t0 = time.time()
     out_dir = args.aus or (args.daten / "_auswertung")
