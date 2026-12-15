@@ -204,6 +204,8 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     from .vorlagen.befehle_cli import registrieren as _vorlagen_befehle
     _vorlagen_befehle(sub)
+    from .api.start import registrieren as _server_befehle
+    _server_befehle(sub)
 
     args = ap.parse_args(argv)
     return int(args.func(args) or 0)

@@ -81,8 +81,11 @@ def _expand_canvas(H: np.ndarray, w: int, h: int, rect_w: float, rect_h: float):
     return T @ H, int(x1 - x0), int(y1 - y0)
 
 
-def prepare_page(img_or_path, *, detect_page: bool = True, max_side: int = 4000) -> PreparedPage:
-    """Bereitet ein Foto vor (siehe Moduldoku)."""
+def prepare_page(img_or_path, *, detect_page: bool = True, max_side: int = 4000,
+                 aufrecht: bool = False) -> PreparedPage:
+    """Bereitet ein Foto vor (siehe Moduldoku). ``aufrecht=True``: das Foto ist schon richtig herum
+    (keine 90°/180°-Drehung, nur Schräglage) – z. B. für Kalibrierungsblätter mit gleichmäßigem
+    Zeichenraster, deren Schreibrichtung sich nicht erkennen lässt."""
     src_path = None
     if isinstance(img_or_path, (str, Path)):
         src_path = str(img_or_path)
@@ -147,6 +150,8 @@ def prepare_page(img_or_path, *, detect_page: bool = True, max_side: int = 4000)
         ng_ink[rem > 0] = 255
     ink_p = ori.ink_map(ng_ink, ppm_prev)
     direction, _ratio = ori.text_direction(ink_p)
+    if aufrecht:
+        direction = "h"
     if direction is None and _has_lines(hv) != _has_lines(vv):
         direction = "h" if _has_lines(hv) else "v"
     k0 = 1 if direction == "v" else 0
@@ -178,6 +183,8 @@ def prepare_page(img_or_path, *, detect_page: bool = True, max_side: int = 4000)
         flip = ev < 0          # kein Kamera-Vorwissen: bessere Lesart nehmen
     elif n_lines >= 3 and ev < ori.FLIP_EVIDENCE:
         flip = True
+    if aufrecht:
+        flip = False
     k = (k0 + (2 if flip else 0)) % 4
 
     # ---------------- Gesamt-Homographie original -> rectified

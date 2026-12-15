@@ -66,6 +66,20 @@ def _eine(v: Vorlage, var: dict, ziel: Path, breite_klein: int, breite_gross: in
         return info
 
 
+def vorschau_pdf(vid: str, variante: str, ziel: Path) -> Optional[Path]:
+    """Beispiel-PDF einer Variante für die Ganzseiten-Vorschau (wird in ``ziel`` zwischengespeichert)."""
+    from .katalog import vorlage
+    pdf = Path(ziel) / vid / f"{variante}.pdf"
+    if pdf.is_file():
+        return pdf
+    v = vorlage(vid)
+    var = next((x for x in v.varianten() if x["id"] == variante), None)
+    if var is None:
+        raise KeyError(f"Unbekannte Variante: {variante!r}")
+    _eine(v, var, Path(ziel), 360, 1100, True)
+    return pdf if pdf.is_file() else None
+
+
 def vorschau_erzeugen(ziel: Path = VORSCHAU_DIR, *, nur: Optional[set[str]] = None, breite_klein: int = 360,
                       breite_gross: int = 1100, gross: bool = False, parallel: int = 4) -> list[dict]:
     ziel = Path(ziel)
