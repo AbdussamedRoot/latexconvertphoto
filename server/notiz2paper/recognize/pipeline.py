@@ -31,6 +31,7 @@ import numpy as np
 
 from .. import vision
 from ..latex import check_document, check_formula, consensus
+from ..latex.normalize import resolve_markers
 from ..types import BBox, Item, PaperInfo, PreparedPage, QualityReport, Region, UncertainSpan
 from . import prompts
 from .backend import Backend, VisionImage, VisionJob
@@ -533,7 +534,8 @@ class Pipeline:
                 if ev.verify_ok and (ev.verify_sure_diffs or ev.verify_unsure_diffs):
                     ev.verify_ok = False
             if self.cfg.plausibility and kind == "formel" and d["text"].strip():
-                ws = check_formula(d["text"], label_symbols=self.cfg.label_symbols)
+                # erste Lesart der Unsicher-Kästen prüfen, damit die Warntexte lesbar bleiben
+                ws = check_formula(resolve_markers(d["text"]), label_symbols=self.cfg.label_symbols)
                 item.warnings = [x.message for x in ws]
                 ev.plausibility = list(item.warnings)
             item.confidence, item.reasons = assess(ev, use_plausibility=self.cfg.plausibility)
@@ -556,7 +558,7 @@ class Pipeline:
         formulas = [(r, it) for r in results for it in r.items if it.kind == "formel" and it.latex.strip()]
         if not formulas:
             return
-        warns = check_document([it.latex for _r, it in formulas], glossary=self.cfg.glossary)
+        warns = check_document([resolve_markers(it.latex) for _r, it in formulas], glossary=self.cfg.glossary)
         for (_r, it), ws in zip(formulas, warns):
             new = [x.message for x in ws if x.message not in it.warnings]
             if new:

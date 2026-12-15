@@ -1,0 +1,40 @@
+{
+ "A": {
+  "n_exact": 66,
+  "n_gt_formulas": 79,
+  "exact_rate": 0.8354430379746836,
+  "formula_cer": 0.021075581395348836,
+  "text_cer": 0.0020408163265306124,
+  "total_cer": 0.01273100616016427
+ },
+ "B": {
+  "n_exact": 68,
+  "n_gt_formulas": 79,
+  "exact_rate": 0.8607594936708861,
+  "formula_cer": 0.023255813953488372,
+  "text_cer": 0.0,
+  "total_cer": 0.013141683778234086
+ },
+ "C": {
+  "n_exact": 59,
+  "n_gt_formulas": 79,
+  "exact_rate": 0.7468354430379747,
+  "formula_cer": 0.037063953488372096,
+  "text_cer": 0.0010204081632653062,
+  "total_cer": 0.02135523613963039
+ },
+ "M": {
+  "n_exact": 30,
+  "n_gt_formulas": 79,
+  "exact_rate": 0.379746835443038,
+  "formula_cer": 0.1569767441860465,
+  "text_cer": 0.0,
+  "total_cer": 0.08870636550308009
+ },
+ "stichentscheid": {
+  "formeln": 79,
+  "uneinig": 4,
+  "m_trifft_bei_uneinig": 0,
+  "m_trifft_gesamt": 29
+ }
+}

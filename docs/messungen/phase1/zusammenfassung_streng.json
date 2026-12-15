@@ -1,0 +1,310 @@
+{
+ "V1": {
+  "n_seiten": 12,
+  "formula_errors": 45,
+  "formula_tokens": 1376,
+  "n_gt_formulas": 79,
+  "n_pred_formulas": 79,
+  "n_exact": 63,
+  "text_errors": 0,
+  "text_chars": 980,
+  "total_errors": 45,
+  "total_len": 2435,
+  "formula_cer": 0.032703488372093026,
+  "text_cer": 0.0,
+  "total_cer": 0.018480492813141684,
+  "exact_rate": 0.7974683544303798,
+  "ampel": {
+   "gruen": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   },
+   "gelb": {
+    "n": 79,
+    "exakt": 63,
+    "anteil_exakt": 0.7974683544303798
+   },
+   "rot": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   },
+   "ohne": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   }
+  },
+  "n_falsch": 16,
+  "n_falsch_markiert": 16,
+  "fehler_erkennungsrate": 1.0,
+  "n_richtig": 63,
+  "n_richtig_markiert": 63,
+  "fehlalarm_quote": 1.0
+ },
+ "V2": {
+  "n_seiten": 12,
+  "formula_errors": 38,
+  "formula_tokens": 1376,
+  "n_gt_formulas": 79,
+  "n_pred_formulas": 79,
+  "n_exact": 64,
+  "text_errors": 2,
+  "text_chars": 980,
+  "total_errors": 40,
+  "total_len": 2435,
+  "formula_cer": 0.027616279069767442,
+  "text_cer": 0.0020408163265306124,
+  "total_cer": 0.01642710472279261,
+  "exact_rate": 0.810126582278481,
+  "ampel": {
+   "gruen": {
+    "n": 58,
+    "exakt": 55,
+    "anteil_exakt": 0.9482758620689655
+   },
+   "gelb": {
+    "n": 21,
+    "exakt": 9,
+    "anteil_exakt": 0.42857142857142855
+   },
+   "rot": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   },
+   "ohne": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   }
+  },
+  "n_falsch": 15,
+  "n_falsch_markiert": 12,
+  "fehler_erkennungsrate": 0.8,
+  "n_richtig": 64,
+  "n_richtig_markiert": 9,
+  "fehlalarm_quote": 0.140625
+ },
+ "V3": {
+  "n_seiten": 12,
+  "formula_errors": 38,
+  "formula_tokens": 1376,
+  "n_gt_formulas": 79,
+  "n_pred_formulas": 79,
+  "n_exact": 65,
+  "text_errors": 0,
+  "text_chars": 980,
+  "total_errors": 38,
+  "total_len": 2435,
+  "formula_cer": 0.027616279069767442,
+  "text_cer": 0.0,
+  "total_cer": 0.015605749486652977,
+  "exact_rate": 0.8227848101265823,
+  "ampel": {
+   "gruen": {
+    "n": 43,
+    "exakt": 42,
+    "anteil_exakt": 0.9767441860465116
+   },
+   "gelb": {
+    "n": 32,
+    "exakt": 21,
+    "anteil_exakt": 0.65625
+   },
+   "rot": {
+    "n": 4,
+    "exakt": 2,
+    "anteil_exakt": 0.5
+   },
+   "ohne": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   }
+  },
+  "n_falsch": 14,
+  "n_falsch_markiert": 13,
+  "fehler_erkennungsrate": 0.9285714285714286,
+  "n_richtig": 65,
+  "n_richtig_markiert": 23,
+  "fehlalarm_quote": 0.35384615384615387
+ },
+ "V4": {
+  "n_seiten": 12,
+  "formula_errors": 38,
+  "formula_tokens": 1376,
+  "n_gt_formulas": 79,
+  "n_pred_formulas": 79,
+  "n_exact": 65,
+  "text_errors": 0,
+  "text_chars": 980,
+  "total_errors": 38,
+  "total_len": 2435,
+  "formula_cer": 0.027616279069767442,
+  "text_cer": 0.0,
+  "total_cer": 0.015605749486652977,
+  "exact_rate": 0.8227848101265823,
+  "ampel": {
+   "gruen": {
+    "n": 42,
+    "exakt": 41,
+    "anteil_exakt": 0.9761904761904762
+   },
+   "gelb": {
+    "n": 31,
+    "exakt": 22,
+    "anteil_exakt": 0.7096774193548387
+   },
+   "rot": {
+    "n": 6,
+    "exakt": 2,
+    "anteil_exakt": 0.3333333333333333
+   },
+   "ohne": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   }
+  },
+  "n_falsch": 14,
+  "n_falsch_markiert": 13,
+  "fehler_erkennungsrate": 0.9285714285714286,
+  "n_richtig": 65,
+  "n_richtig_markiert": 24,
+  "fehlalarm_quote": 0.36923076923076925
+ },
+ "V5": {
+  "n_seiten": 12,
+  "formula_errors": 38,
+  "formula_tokens": 1376,
+  "n_gt_formulas": 79,
+  "n_pred_formulas": 79,
+  "n_exact": 65,
+  "text_errors": 0,
+  "text_chars": 980,
+  "total_errors": 38,
+  "total_len": 2435,
+  "formula_cer": 0.027616279069767442,
+  "text_cer": 0.0,
+  "total_cer": 0.015605749486652977,
+  "exact_rate": 0.8227848101265823,
+  "ampel": {
+   "gruen": {
+    "n": 40,
+    "exakt": 39,
+    "anteil_exakt": 0.975
+   },
+   "gelb": {
+    "n": 33,
+    "exakt": 24,
+    "anteil_exakt": 0.7272727272727273
+   },
+   "rot": {
+    "n": 6,
+    "exakt": 2,
+    "anteil_exakt": 0.3333333333333333
+   },
+   "ohne": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   }
+  },
+  "n_falsch": 14,
+  "n_falsch_markiert": 13,
+  "fehler_erkennungsrate": 0.9285714285714286,
+  "n_richtig": 65,
+  "n_richtig_markiert": 26,
+  "fehlalarm_quote": 0.4
+ },
+ "V3+M": {
+  "n_seiten": 12,
+  "formula_errors": 38,
+  "formula_tokens": 1376,
+  "n_gt_formulas": 79,
+  "n_pred_formulas": 79,
+  "n_exact": 65,
+  "text_errors": 0,
+  "text_chars": 980,
+  "total_errors": 38,
+  "total_len": 2435,
+  "formula_cer": 0.027616279069767442,
+  "text_cer": 0.0,
+  "total_cer": 0.015605749486652977,
+  "exact_rate": 0.8227848101265823,
+  "ampel": {
+   "gruen": {
+    "n": 43,
+    "exakt": 42,
+    "anteil_exakt": 0.9767441860465116
+   },
+   "gelb": {
+    "n": 32,
+    "exakt": 21,
+    "anteil_exakt": 0.65625
+   },
+   "rot": {
+    "n": 4,
+    "exakt": 2,
+    "anteil_exakt": 0.5
+   },
+   "ohne": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   }
+  },
+  "n_falsch": 14,
+  "n_falsch_markiert": 13,
+  "fehler_erkennungsrate": 0.9285714285714286,
+  "n_richtig": 65,
+  "n_richtig_markiert": 23,
+  "fehlalarm_quote": 0.35384615384615387
+ },
+ "V3+Mv": {
+  "n_seiten": 12,
+  "formula_errors": 38,
+  "formula_tokens": 1376,
+  "n_gt_formulas": 79,
+  "n_pred_formulas": 79,
+  "n_exact": 65,
+  "text_errors": 0,
+  "text_chars": 980,
+  "total_errors": 38,
+  "total_len": 2435,
+  "formula_cer": 0.027616279069767442,
+  "text_cer": 0.0,
+  "total_cer": 0.015605749486652977,
+  "exact_rate": 0.8227848101265823,
+  "ampel": {
+   "gruen": {
+    "n": 25,
+    "exakt": 25,
+    "anteil_exakt": 1.0
+   },
+   "gelb": {
+    "n": 50,
+    "exakt": 38,
+    "anteil_exakt": 0.76
+   },
+   "rot": {
+    "n": 4,
+    "exakt": 2,
+    "anteil_exakt": 0.5
+   },
+   "ohne": {
+    "n": 0,
+    "exakt": 0,
+    "anteil_exakt": null
+   }
+  },
+  "n_falsch": 14,
+  "n_falsch_markiert": 14,
+  "fehler_erkennungsrate": 1.0,
+  "n_richtig": 65,
+  "n_richtig_markiert": 40,
+  "fehlalarm_quote": 0.6153846153846154
+ }
+}
