@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -147,7 +148,7 @@ private fun VorlagenKachel(v: Vorlage, onClick: () -> Unit) {
             else Text(v.name, Modifier.padding(8.dp))
         }
         Column(Modifier.padding(8.dp)) {
-            Text(v.name, fontWeight = FontWeight.SemiBold, maxLines = 2)
+            Text(v.name, style = MaterialTheme.typography.titleSmall, maxLines = 3)
             if (v.varianten.size > 1) Text("${v.varianten.size} Varianten", style = MaterialTheme.typography.bodySmall)
         }
     }
@@ -244,6 +245,38 @@ fun Assistent(vorlageId: String, varianteId: String?, projekt: Projekt?, onFerti
         TopAppBar(title = { Text(if (projekt == null) "Neues Projekt" else "Angaben bearbeiten") }, navigationIcon = {
             IconButton(onClick = { if (schritt > 0) schritt-- else onZurueck() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Zurück") }
         })
+    }, bottomBar = {
+        if (d != null && v != null && variante != null && geladen) Row(
+            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).navigationBarsPadding().padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            if (schritt > 0) OutlinedButton(onClick = { schritt-- }) { Text("Zurück") } else Spacer(Modifier.width(1.dp))
+            Button(enabled = !speichert, onClick = {
+                            if (schritt < 2) { schritt++; return@Button }
+                            speichert = true
+                            fehler = null
+                            scope.launch {
+                                try {
+                                    if (optionen["sprache"] != null) werte["sprache"] = optionen["sprache"]!!
+                                    val meta = JsonObject(werte.toMap())
+                                    val profil = JsonObject(werte.filterKeys { it in listOf("autoren", "affiliationen") + SCHULFELDER })
+                                    runCatching { Dienste.api.put<JsonObject>("/api/profil", profil) }
+                                    val layout = JsonObject(mapOf("vorlage" to JsonPrimitive(v.id), "variante" to JsonPrimitive(variante.id),
+                                        "optionen" to JsonObject(optionen.toMap())))
+                                    val pid = if (projekt == null) {
+                                        Dienste.api.post<Projekt>("/api/projekte", JsonObject(mapOf("layout" to layout, "metadaten" to meta))).id
+                                    } else {
+                                        Dienste.api.put<Projekt>("/api/projekte/${projekt.id}/layout", layout)
+                                        Dienste.api.put<Projekt>("/api/projekte/${projekt.id}/metadaten", JsonObject(mapOf("metadaten" to meta))).id
+                                    }
+                                    onFertig(pid)
+                                } catch (e: Exception) {
+                                    fehler = e.meldung()
+                                } finally {
+                                    speichert = false
+                                }
+                            }
+                        }) { Text(if (schritt < 2) "Weiter" else if (projekt == null) "Projekt anlegen" else "Speichern") }
+        }
     }) { pad ->
         if (d == null || v == null || variante == null || !geladen) {
             if (daten.fehler != null) FehlerKarte(daten.fehler!!, Modifier.padding(pad)) { daten.neuLaden() }
@@ -294,36 +327,6 @@ fun Assistent(vorlageId: String, varianteId: String?, projekt: Projekt?, onFerti
                 }
             }
             fehler?.let { item { FehlerKarte(it) } }
-            item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    Button(enabled = !speichert, onClick = {
-                        if (schritt < 2) { schritt++; return@Button }
-                        speichert = true
-                        fehler = null
-                        scope.launch {
-                            try {
-                                if (optionen["sprache"] != null) werte["sprache"] = optionen["sprache"]!!
-                                val meta = JsonObject(werte.toMap())
-                                val profil = JsonObject(werte.filterKeys { it in listOf("autoren", "affiliationen") + SCHULFELDER })
-                                runCatching { Dienste.api.put<JsonObject>("/api/profil", profil) }
-                                val layout = JsonObject(mapOf("vorlage" to JsonPrimitive(v.id), "variante" to JsonPrimitive(variante.id),
-                                    "optionen" to JsonObject(optionen.toMap())))
-                                val pid = if (projekt == null) {
-                                    Dienste.api.post<Projekt>("/api/projekte", JsonObject(mapOf("layout" to layout, "metadaten" to meta))).id
-                                } else {
-                                    Dienste.api.put<Projekt>("/api/projekte/${projekt.id}/layout", layout)
-                                    Dienste.api.put<Projekt>("/api/projekte/${projekt.id}/metadaten", JsonObject(mapOf("metadaten" to meta))).id
-                                }
-                                onFertig(pid)
-                            } catch (e: Exception) {
-                                fehler = e.meldung()
-                            } finally {
-                                speichert = false
-                            }
-                        }
-                    }) { Text(if (schritt < 2) "Weiter" else if (projekt == null) "Projekt anlegen" else "Speichern") }
-                }
-            }
         }
     }
 }

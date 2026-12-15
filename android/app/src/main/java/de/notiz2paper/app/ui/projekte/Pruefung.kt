@@ -167,8 +167,7 @@ private fun PruefKarte(pid: String, e: PruefEintrag, onStimmt: () -> Unit, onLes
                         }
                     }
                 }
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
+                FlowRow(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = onStimmt) { Text("Stimmt so") }
                     OutlinedButton(onClick = onAendern) { Text("Ändern") }
                     TextButton(onClick = onUnleserlich) { Text("Unleserlich") }

@@ -1,6 +1,6 @@
 # Workflow-Plan Notiz2Paper
 
-Stand: Phase 1 gemessen (docs/messungen/BERICHT_PHASE1.md), Phase 2 in Arbeit. Reihenfolge laut Auftrag: 1) Erkennung + Testsatz → **Stopp mit Messwerten** → 2) Vorlagen + Vorschau → 3) Android-App → 4) Export.
+Stand: Phase 1 gemessen (docs/messungen/BERICHT_PHASE1.md), Phase 2 fertig (15 Vorlagen, 43 Varianten), Phase 3 fertig (Server-API mit TLS und QR-Kopplung, Android-App mit erstem Start, Editor, Prüfansicht; Ende-zu-Ende getestet). Als Nächstes Phase 4 (Export). Reihenfolge laut Auftrag: 1) Erkennung + Testsatz → **Stopp mit Messwerten** → 2) Vorlagen + Vorschau → 3) Android-App → 4) Export.
 
 ## Architektur
 
