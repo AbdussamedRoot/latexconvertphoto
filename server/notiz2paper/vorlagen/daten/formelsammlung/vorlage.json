@@ -1,0 +1,126 @@
+{
+ "id": "formelsammlung",
+ "name": "Formelsammlung / Spickzettel",
+ "kategorie": "schule",
+ "rang": 40,
+ "beschreibung": "Kompakt und mehrspaltig: alle wichtigen Formeln auf wenigen Seiten.",
+ "stil": "artikel",
+ "beispiel": "formeln",
+ "beispiel_sprache": "de",
+ "engine": "pdflatex",
+ "klassen": [
+  "koma-script"
+ ],
+ "bilder_fest": true,
+ "optionen": {
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "de",
+    "en"
+   ],
+   "standard": "de",
+   "namen": {
+    "de": "Deutsch",
+    "en": "Englisch"
+   }
+  },
+  "schrift": {
+   "name": "Schrift",
+   "werte": [
+    "cm",
+    "lm",
+    "stix",
+    "libertinus"
+   ],
+   "standard": "lm",
+   "namen": {
+    "cm": "Computer Modern",
+    "lm": "Latin Modern",
+    "stix": "STIX",
+    "libertinus": "Libertinus"
+   }
+  },
+  "farben": {
+   "name": "Farbschema",
+   "werte": [
+    "blau",
+    "gruen",
+    "rot",
+    "lila",
+    "petrol",
+    "grau"
+   ],
+   "standard": "blau",
+   "namen": {
+    "blau": "Blau",
+    "gruen": "Grün",
+    "rot": "Rot",
+    "lila": "Lila",
+    "petrol": "Petrol",
+    "grau": "Grau (druckfreundlich)"
+   }
+  },
+  "spalten": {
+   "name": "Spalten",
+   "werte": [
+    2,
+    3,
+    4
+   ],
+   "standard": 2
+  },
+  "schriftgroesse": {
+   "name": "Schriftgröße",
+   "werte": [
+    "klein",
+    "normal"
+   ],
+   "standard": "klein",
+   "namen": {
+    "klein": "9 pt",
+    "normal": "10 pt"
+   }
+  },
+  "querformat": {
+   "name": "Querformat",
+   "werte": [
+    false,
+    true
+   ],
+   "standard": false
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": false
+  }
+ },
+ "varianten": [
+  {
+   "id": "hoch",
+   "name": "Formelsammlung · Hochformat, 2 Spalten",
+   "optionen": {}
+  },
+  {
+   "id": "quer",
+   "name": "Spickzettel · Querformat, 3 Spalten",
+   "optionen": {
+    "querformat": true,
+    "spalten": 3
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel"
+  ],
+  "optional": [
+   "fach"
+  ],
+  "autor": []
+ }
+}

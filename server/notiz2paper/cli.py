@@ -202,6 +202,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     a.add_argument("rest", nargs=argparse.REMAINDER)
     a.set_defaults(func=lambda ns: __import__("notiz2paper.eval.run_eval", fromlist=["main"]).main(ns.rest))
 
+    from .vorlagen.befehle_cli import registrieren as _vorlagen_befehle
+    _vorlagen_befehle(sub)
+
     args = ap.parse_args(argv)
     return int(args.func(args) or 0)
 

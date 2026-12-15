@@ -1,0 +1,324 @@
+{
+ "id": "aps",
+ "name": "APS Physical Review (REVTeX 4.2)",
+ "kategorie": "journal",
+ "rang": 10,
+ "beschreibung": "Offizielle REVTeX-4.2-Klasse der American Physical Society für alle Physical-Review-Journale, einspaltig (Preprint) oder zweispaltig wie gedruckt (Reprint).",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "en",
+ "engine": "pdflatex",
+ "klassen": [
+  "revtex"
+ ],
+ "optionen": {
+  "journal": {
+   "name": "Journal",
+   "werte": [
+    "prd",
+    "prl",
+    "prx",
+    "prresearch",
+    "pra",
+    "prb",
+    "prc",
+    "pre",
+    "rmp"
+   ],
+   "standard": "prd",
+   "namen": {
+    "prd": "Physical Review D",
+    "prl": "Physical Review Letters",
+    "prx": "Physical Review X",
+    "prresearch": "Physical Review Research",
+    "pra": "Physical Review A",
+    "prb": "Physical Review B",
+    "prc": "Physical Review C",
+    "pre": "Physical Review E",
+    "rmp": "Reviews of Modern Physics"
+   }
+  },
+  "modus": {
+   "name": "Satz",
+   "werte": [
+    "reprint",
+    "preprint"
+   ],
+   "standard": "reprint",
+   "namen": {
+    "reprint": "zweispaltig (Reprint)",
+    "preprint": "einspaltig (Preprint)"
+   }
+  },
+  "artikeltyp": {
+   "name": "Artikelart",
+   "werte": [
+    "artikel",
+    "letter"
+   ],
+   "standard": "artikel",
+   "namen": {
+    "artikel": "Regular Article",
+    "letter": "Letter"
+   }
+  },
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "en"
+   ],
+   "standard": "en",
+   "namen": {
+    "en": "Englisch"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "prd-reprint",
+   "name": "Physical Review D · zweispaltig (Reprint)",
+   "optionen": {
+    "journal": "prd",
+    "modus": "reprint"
+   }
+  },
+  {
+   "id": "prd-preprint",
+   "name": "Physical Review D · einspaltig (Preprint)",
+   "optionen": {
+    "journal": "prd",
+    "modus": "preprint"
+   }
+  },
+  {
+   "id": "prl-reprint",
+   "name": "Physical Review Letters · zweispaltig (Reprint)",
+   "optionen": {
+    "journal": "prl",
+    "modus": "reprint",
+    "artikeltyp": "letter"
+   }
+  },
+  {
+   "id": "prl-preprint",
+   "name": "Physical Review Letters · einspaltig (Preprint)",
+   "optionen": {
+    "journal": "prl",
+    "modus": "preprint",
+    "artikeltyp": "letter"
+   }
+  },
+  {
+   "id": "prx-reprint",
+   "name": "Physical Review X · zweispaltig (Reprint)",
+   "optionen": {
+    "journal": "prx",
+    "modus": "reprint"
+   }
+  },
+  {
+   "id": "prx-preprint",
+   "name": "Physical Review X · einspaltig (Preprint)",
+   "optionen": {
+    "journal": "prx",
+    "modus": "preprint"
+   }
+  },
+  {
+   "id": "prresearch-reprint",
+   "name": "Physical Review Research · zweispaltig (Reprint)",
+   "optionen": {
+    "journal": "prresearch",
+    "modus": "reprint"
+   }
+  },
+  {
+   "id": "prresearch-preprint",
+   "name": "Physical Review Research · einspaltig (Preprint)",
+   "optionen": {
+    "journal": "prresearch",
+    "modus": "preprint"
+   }
+  },
+  {
+   "id": "pra-reprint",
+   "name": "Physical Review A · zweispaltig (Reprint)",
+   "optionen": {
+    "journal": "pra",
+    "modus": "reprint"
+   }
+  },
+  {
+   "id": "pra-preprint",
+   "name": "Physical Review A · einspaltig (Preprint)",
+   "optionen": {
+    "journal": "pra",
+    "modus": "preprint"
+   }
+  },
+  {
+   "id": "prb-reprint",
+   "name": "Physical Review B · zweispaltig (Reprint)",
+   "optionen": {
+    "journal": "prb",
+    "modus": "reprint"
+   }
+  },
+  {
+   "id": "prb-preprint",
+   "name": "Physical Review B · einspaltig (Preprint)",
+   "optionen": {
+    "journal": "prb",
+    "modus": "preprint"
+   }
+  },
+  {
+   "id": "prc-reprint",
+   "name": "Physical Review C · zweispaltig (Reprint)",
+   "optionen": {
+    "journal": "prc",
+    "modus": "reprint"
+   }
+  },
+  {
+   "id": "prc-preprint",
+   "name": "Physical Review C · einspaltig (Preprint)",
+   "optionen": {
+    "journal": "prc",
+    "modus": "preprint"
+   }
+  },
+  {
+   "id": "pre-reprint",
+   "name": "Physical Review E · zweispaltig (Reprint)",
+   "optionen": {
+    "journal": "pre",
+    "modus": "reprint"
+   }
+  },
+  {
+   "id": "pre-preprint",
+   "name": "Physical Review E · einspaltig (Preprint)",
+   "optionen": {
+    "journal": "pre",
+    "modus": "preprint"
+   }
+  },
+  {
+   "id": "rmp-reprint",
+   "name": "Reviews of Modern Physics · zweispaltig (Reprint)",
+   "optionen": {
+    "journal": "rmp",
+    "modus": "reprint"
+   }
+  },
+  {
+   "id": "rmp-preprint",
+   "name": "Reviews of Modern Physics · einspaltig (Preprint)",
+   "optionen": {
+    "journal": "rmp",
+    "modus": "preprint"
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren",
+   "affiliationen",
+   "abstract"
+  ],
+  "optional": [
+   "schluesselwoerter",
+   "danksagung",
+   "foerderung",
+   "datenverfuegbarkeit",
+   "ki_erklaerung"
+  ],
+  "autor": [
+   "name",
+   "email",
+   "orcid",
+   "affiliationen",
+   "korrespondierend"
+  ]
+ },
+ "limits": {
+  "_nach": [
+   "journal",
+   "artikeltyp"
+  ],
+  "prl": {
+   "aps_woerter": 3750,
+   "abstract_zeichen": 600
+  },
+  "prx": {
+   "abstract_woerter": 500,
+   "aps_bild_pauschal": true
+  },
+  "rmp": {
+   "aps_woerter": 50000,
+   "abstract_woerter": 500,
+   "aps_bild_pauschal": true
+  },
+  "pra": {
+   "abstract_woerter": 500
+  },
+  "pra/letter": {
+   "aps_woerter": 4500,
+   "abstract_woerter": 500
+  },
+  "prb": {
+   "abstract_woerter": 500
+  },
+  "prb/letter": {
+   "aps_woerter": 4500,
+   "abstract_woerter": 500
+  },
+  "prc": {
+   "abstract_woerter": 500
+  },
+  "prc/letter": {
+   "aps_woerter": 4500,
+   "abstract_woerter": 500
+  },
+  "prd": {
+   "abstract_woerter": 500
+  },
+  "prd/letter": {
+   "aps_woerter": 4500,
+   "abstract_woerter": 500
+  },
+  "pre": {
+   "abstract_woerter": 500
+  },
+  "pre/letter": {
+   "aps_woerter": 4500,
+   "abstract_woerter": 500
+  },
+  "prresearch": {
+   "abstract_woerter": 500
+  },
+  "prresearch/letter": {
+   "aps_woerter": 4500,
+   "abstract_woerter": 500
+  }
+ },
+ "hinweise": [
+  "Physical Review Research hat in REVTeX 4.2f keine eigene Option; verwendet wird der allgemeine Physical-Review-Stil (physrev)."
+ ],
+ "quellen": [
+  "https://journals.aps.org/revtex",
+  "https://journals.aps.org/authors/length-guide",
+  "https://journals.aps.org/prl/authors",
+  "https://ctan.org/pkg/revtex"
+ ]
+}

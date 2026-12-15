@@ -1,0 +1,115 @@
+{
+ "id": "uebungsblatt",
+ "name": "Übungsblatt mit Lösungen",
+ "kategorie": "schule",
+ "rang": 30,
+ "beschreibung": "Nummerierte Aufgaben; die Lösungen lassen sich ein- und ausblenden.",
+ "stil": "artikel",
+ "beispiel": "uebung",
+ "beispiel_sprache": "de",
+ "engine": "pdflatex",
+ "klassen": [
+  "koma-script",
+  "tcolorbox"
+ ],
+ "optionen": {
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "de",
+    "en"
+   ],
+   "standard": "de",
+   "namen": {
+    "de": "Deutsch",
+    "en": "Englisch"
+   }
+  },
+  "schrift": {
+   "name": "Schrift",
+   "werte": [
+    "cm",
+    "lm",
+    "stix",
+    "libertinus"
+   ],
+   "standard": "lm",
+   "namen": {
+    "cm": "Computer Modern",
+    "lm": "Latin Modern",
+    "stix": "STIX",
+    "libertinus": "Libertinus"
+   }
+  },
+  "farben": {
+   "name": "Farbschema",
+   "werte": [
+    "blau",
+    "gruen",
+    "rot",
+    "lila",
+    "petrol",
+    "grau"
+   ],
+   "standard": "blau",
+   "namen": {
+    "blau": "Blau",
+    "gruen": "Grün",
+    "rot": "Rot",
+    "lila": "Lila",
+    "petrol": "Petrol",
+    "grau": "Grau (druckfreundlich)"
+   }
+  },
+  "loesungen": {
+   "name": "Lösungen anzeigen",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "mit-loesungen",
+   "name": "Übungsblatt · mit Lösungen",
+   "optionen": {
+    "loesungen": true
+   }
+  },
+  {
+   "id": "ohne-loesungen",
+   "name": "Übungsblatt · ohne Lösungen",
+   "optionen": {
+    "loesungen": false
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel"
+  ],
+  "optional": [
+   "untertitel",
+   "kurztitel",
+   "autoren",
+   "schule",
+   "fach",
+   "kurs",
+   "lehrkraft",
+   "datum"
+  ],
+  "autor": [
+   "name"
+  ]
+ }
+}

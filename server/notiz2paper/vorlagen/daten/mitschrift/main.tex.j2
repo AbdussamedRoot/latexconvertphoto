@@ -1,0 +1,39 @@
+((= Notiz2Paper: Vorlesungsmitschrift mit breitem Rand für Randnotizen =))
+\documentclass[11pt,a4paper,parskip=half]{scrartcl}
+((* include "schule_kopf.tex.j2" *))
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2cm,right=5.5cm,marginparwidth=4cm,marginparsep=0.5cm,headheight=15pt]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{scrlayer-scrpage}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=nzpfarbe1,citecolor=nzpfarbe1,urlcolor=nzpfarbe1]{hyperref}
+((* if opt.gleichungen_pro_abschnitt *))
+\numberwithin{equation}{section}
+((* endif *))
+\addtokomafont{disposition}{\color{nzpfarbe1}}
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ihead{((( m.fach|tex )))}
+\chead{((( m.lehrkraft|tex )))}
+\ohead{((( m.datum|tex )))}
+\cfoot*{\pagemark}
+\newcommand{\nzprandnotiz}[1]{\marginpar{\raggedright\footnotesize\color{nzpfarbe2}#1}}
+\newcommand{\nzptitel}[2]{#1\if\relax\detokenize{#2}\relax\else: #2\fi}
+\tcbset{nzpbasis/.style={enhanced,breakable,sharp corners,boxrule=0.6pt,fonttitle=\bfseries,before skip=6pt,after skip=6pt}}
+\newtcolorbox{nzpdefinition}[1]{nzpbasis,colframe=nzpfarbe1,colback=nzpfarbe3,title={\nzptitel{((( t.definition )))}{#1}}}
+\newtcolorbox{nzpsatz}[1]{nzpbasis,colframe=nzpfarbe2,colback=white,title={\nzptitel{((( t.satz )))}{#1}}}
+\newtcolorbox{nzpmerke}[1]{nzpbasis,colframe=nzpmerke,colback=nzpmerke!5,title={\nzptitel{((( t.merke )))}{#1}}}
+\newcommand{\nzpbox}[1]{\tcbhighmath[colback=nzpfarbe3,colframe=nzpfarbe1,boxrule=0.6pt,sharp corners]{#1}}
+((* include "befehle.tex.j2" *))
+
+\begin{document}
+\begin{center}
+{\Large\bfseries ((( m.titel|tex )))}\par\smallskip
+((( m.fach|tex )))((* if m.lehrkraft *)) · ((( m.lehrkraft|tex )))((* endif *))((* if m.datum *)) · ((( m.datum|tex )))((* endif *))\par
+{\small ((( m.autoren|map(attribute='name')|map('tex')|join(', ') )))}
+\end{center}
+
+((( koerper )))
+((* include "schluss.tex.j2" *))
+
+\end{document}

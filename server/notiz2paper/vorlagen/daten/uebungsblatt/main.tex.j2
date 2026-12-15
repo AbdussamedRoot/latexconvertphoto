@@ -1,0 +1,32 @@
+((= Notiz2Paper: Übungsblatt mit Aufgaben und (wahlweise) Lösungen =))
+\documentclass[11pt,a4paper,parskip=half]{scrartcl}
+((* include "schule_kopf.tex.j2" *))
+\usepackage[a4paper,margin=2.2cm,headheight=28pt]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{scrlayer-scrpage}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=nzpfarbe1,citecolor=nzpfarbe1,urlcolor=nzpfarbe1]{hyperref}
+\setcounter{secnumdepth}{0}
+\addtokomafont{disposition}{\color{nzpfarbe1}}
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ihead{((( m.schule|tex )))\\((( m.fach|tex )))((* if m.kurs *)) · ((( m.kurs|tex )))((* endif *))}
+\ohead{((( m.lehrkraft|tex )))\\((( m.datum|tex )))}
+\cfoot*{\pagemark}
+\newcounter{nzpaufgabe}
+\newenvironment{nzpaufgabe}[1]{\refstepcounter{nzpaufgabe}\par\bigskip\noindent{\large\bfseries\color{nzpfarbe1}((( t.aufgabe ))) \thenzpaufgabe\if\relax\detokenize{#1}\relax\else: #1\fi}\par\nopagebreak\smallskip}{\par}
+\newtcolorbox{nzploesung}[1]{enhanced,breakable,colback=nzpfarbe3,colframe=nzpfarbe2,boxrule=0.6pt,arc=2pt,fonttitle=\bfseries,coltitle=white,title={((( t.loesung )))\if\relax\detokenize{#1}\relax\else: #1\fi}}
+((* include "befehle.tex.j2" *))
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries ((( 'Übungsblatt' if sprache == 'de' else 'Exercise sheet' )))((* if m.titel *)): ((( m.titel|tex )))((* endif *))}
+\end{center}
+\noindent ((( 'Name' ))): \rule{7cm}{0.4pt}\hfill ((( 'Datum' if sprache == 'de' else 'Date' ))): \rule{3cm}{0.4pt}
+\medskip
+
+((( koerper )))
+((* include "schluss.tex.j2" *))
+
+\end{document}

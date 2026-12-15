@@ -1,0 +1,107 @@
+((= Notiz2Paper: Facharbeit (Gymnasium) – Deckblatt, Inhaltsverzeichnis, Literatur, Selbstständigkeitserklärung.
+    Die genauen Vorgaben unterscheiden sich nach Bundesland und Schule; Ränder, Zeilenabstand, Schrift
+    und Zitierweise sind deshalb einstellbar. =))
+\documentclass[((( '11pt' if opt.schrift == 'arial' else '12pt' ))),a4paper,oneside,parskip=half,numbers=noenddot]{scrartcl}
+\usepackage[T1]{fontenc}
+((* if opt.schrift == 'arial' *))
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+((* else *))
+((* include "schrift.tex.j2" *))
+((* endif *))
+\usepackage[((( babel )))]{babel}
+\usepackage{csquotes}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,((* if opt.korrekturrand == 'rechts' *))left=2.5cm,right=4cm((* elif opt.korrekturrand == 'links' *))left=4cm,right=2.5cm((* else *))left=2.5cm,right=2.5cm((* endif *))]{geometry}
+\usepackage{setspace}
+((* if opt.zeilenabstand == '1,5' *))
+\onehalfspacing
+((* endif *))
+\usepackage{xcolor}
+((* include "farben.tex.j2" *))
+\usepackage[backend=biber,((( {'nummern': 'style=numeric,sorting=none', 'autor-jahr': 'style=authoryear', 'fussnoten': 'style=verbose-ibid'}[opt.zitierweise] )))]{biblatex}
+((* if literatur *))
+\addbibresource{literatur.bib}
+((* endif *))
+((* if opt.zitierweise == 'fussnoten' *))
+\renewcommand*{\cite}[2][]{\unskip\autocite[#1]{#2}}
+((* elif opt.zitierweise == 'autor-jahr' *))
+\renewcommand*{\cite}[2][]{\parencite[#1]{#2}}
+((* endif *))
+\usepackage[hidelinks]{hyperref}
+((* if opt.gleichungen_pro_abschnitt *))
+\numberwithin{equation}{section}
+((* endif *))
+((* include "befehle.tex.j2" *))
+
+\begin{document}
+\begin{titlepage}
+\begin{center}
+{\large ((( m.schule|tex )))}\par
+((* if m.schuljahr *))
+((( ('Schuljahr ' if sprache == 'de' else 'School year ') ~ (m.schuljahr|tex) )))\par
+((* endif *))
+\vspace*{3cm}
+{\large ((( 'Facharbeit im Fach' if sprache == 'de' else 'Research paper in' ))) ((( m.fach|tex )))((* if m.kurs *)) (((( m.kurs|tex ))))((* endif *))}\par
+\vspace{1.5cm}
+{\LARGE\bfseries ((( m.titel|tex )))\par}
+((* if m.untertitel *))
+\vspace{0.5cm}
+{\large ((( m.untertitel|tex )))\par}
+((* endif *))
+\vfill
+\begin{tabular}{@{}ll@{}}
+((( 'Verfasser/in' if sprache == 'de' else 'Author' ))): & ((( m.autoren|map(attribute='name')|map('tex')|join(', ') ))) \\
+((* if m.lehrkraft *))
+((( 'Fachlehrkraft' if sprache == 'de' else 'Teacher' ))): & ((( m.lehrkraft|tex ))) \\
+((* endif *))
+((* if m.datum *))
+((( 'Abgabetermin' if sprache == 'de' else 'Submission date' ))): & ((( m.datum|tex ))) \\
+((* endif *))
+((* if m.ort *))
+((( 'Ort' if sprache == 'de' else 'Place' ))): & ((( m.ort|tex ))) \\
+((* endif *))
+\end{tabular}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{gobble}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+((( koerper )))
+((* if anhang *))
+
+\appendix
+((( anhang )))
+((* endif *))
+((* if literatur *))
+
+\printbibliography[heading=bibintoc((* if sprache == 'de' *)),title={Literaturverzeichnis}((* endif *))]
+((* endif *))
+((* if m.ki_erklaerung *))
+
+\section*{((( t.ki )))}
+\addcontentsline{toc}{section}{((( t.ki )))}
+((( m.ki_erklaerung|tex )))
+((* endif *))
+
+\clearpage
+\section*{((( 'Selbstständigkeitserklärung' if sprache == 'de' else 'Declaration of authorship' )))}
+((* if sprache == 'de' *))
+Hiermit erkläre ich, dass ich die vorliegende Facharbeit selbstständig und ohne fremde Hilfe angefertigt und
+keine anderen als die angegebenen Quellen und Hilfsmittel benutzt habe. Alle Stellen, die wörtlich oder
+sinngemäß aus Quellen übernommen wurden, sind als solche kenntlich gemacht. Verwendete KI-Werkzeuge habe ich angegeben.
+((* else *))
+I hereby declare that I have written this paper independently and without outside help, and that I have used no
+sources or aids other than those stated. All passages taken from sources, literally or in substance, are marked
+as such. I have stated any AI tools I used.
+((* endif *))
+
+\vspace{2.5cm}
+\noindent\rule{6cm}{0.4pt}\hfill\rule{6cm}{0.4pt}\par
+\noindent ((( 'Ort, Datum' if sprache == 'de' else 'Place, date' )))\hfill ((( 'Unterschrift' if sprache == 'de' else 'Signature' )))\hspace*{3.4cm}
+
+\end{document}

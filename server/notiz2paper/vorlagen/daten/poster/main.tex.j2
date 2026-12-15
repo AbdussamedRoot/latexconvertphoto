@@ -1,0 +1,48 @@
+((= Notiz2Paper: Wissenschaftliches Poster (tikzposter) in A0 oder A1 =))
+\documentclass[((( '25pt' if opt.format == 'a0' else '20pt' ))),((( opt.format )))paper,((( 'portrait' if opt.ausrichtung == 'hochformat' else 'landscape' ))),margin=0mm,innermargin=15mm,blockverticalspace=12mm,colspace=12mm,subcolspace=8mm]{tikzposter}
+\usepackage[T1]{fontenc}
+((* include "schrift.tex.j2" *))
+\usepackage[((( babel )))]{babel}
+\usetikzlibrary{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+((* include "farben.tex.j2" *))
+\definecolorstyle{nzp}{}{%
+  \colorlet{backgroundcolor}{white}%
+  \colorlet{framecolor}{nzpfarbe1}%
+  \colorlet{titlefgcolor}{white}%
+  \colorlet{titlebgcolor}{nzpfarbe1}%
+  \colorlet{blocktitlebgcolor}{nzpfarbe1}%
+  \colorlet{blocktitlefgcolor}{white}%
+  \colorlet{blockbodybgcolor}{white}%
+  \colorlet{blockbodyfgcolor}{black}%
+  \colorlet{innerblocktitlebgcolor}{nzpfarbe2}%
+  \colorlet{innerblocktitlefgcolor}{white}%
+  \colorlet{innerblockbodybgcolor}{nzpfarbe3}%
+  \colorlet{innerblockbodyfgcolor}{black}%
+  \colorlet{notefgcolor}{black}%
+  \colorlet{notebgcolor}{nzpfarbe3}%
+  \colorlet{notefrcolor}{nzpfarbe2}%
+}
+\usetheme{Default}
+\usecolorstyle{nzp}
+\newcommand{\nzprandnotiz}[1]{\textit{(#1)}}
+((* include "befehle.tex.j2" *))
+
+\title{\parbox{0.9\linewidth}{\centering ((( m.titel|tex )))}}
+\author{((( m.autoren|map(attribute='name')|map('tex')|join(', ') )))}
+\institute{((( m.affiliationen|map('tex')|join('; ') )))}
+
+\begin{document}
+\maketitle
+
+((( koerper )))
+((* if literatur *))
+\block{((( t.literatur )))}{%
+  \renewcommand{\section}[2]{}%
+  \small
+  \bibliographystyle{unsrt}
+  \bibliography{literatur}
+}
+((* endif *))
+\end{document}

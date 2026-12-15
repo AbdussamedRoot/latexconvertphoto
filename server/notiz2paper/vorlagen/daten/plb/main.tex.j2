@@ -1,0 +1,70 @@
+((= Notiz2Paper: Physics Letters B (Elsevier) mit der offiziellen Klasse elsarticle =))
+((* if opt.modus == 'final' *))
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+((* else *))
+\documentclass[preprint,12pt]{elsarticle}
+((* endif *))
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+((* include "befehle.tex.j2" *))
+\journal{Physics Letters B}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{((( m.titel|tex )))}
+((* for a in m.autoren *))
+\author[((* for i in a.affiliationen *))aff((( i + 1 )))((* if not loop.last *)),((* endif *))((* endfor *))]{((( a.name|tex )))((* if a.korrespondierend *))\corref{cor1}((* endif *))}
+((* if a.email *))
+\ead{((( a.email|tex )))}
+((* endif *))
+((* endfor *))
+((* if m.autoren|selectattr('korrespondierend')|list *))
+\cortext[cor1]{Corresponding author}
+((* endif *))
+((* for aff in m.affiliationen *))
+\affiliation[aff((( loop.index )))]{organization={((( aff|tex )))}}
+((* endfor *))
+
+\begin{abstract}
+((( m.abstract|tex )))
+\end{abstract}
+((* if m.schluesselwoerter *))
+
+\begin{keyword}
+((( m.schluesselwoerter|map('tex')|join(' \\sep ') )))
+\end{keyword}
+((* endif *))
+\end{frontmatter}
+
+((( koerper )))
+((* if m.danksagung or m.foerderung *))
+
+\section*{Acknowledgements}
+((( m.danksagung|tex )))((* if m.foerderung *)) ((( m.foerderung|tex )))((* endif *))
+((* endif *))
+((* if m.datenverfuegbarkeit *))
+
+\section*{Data availability}
+((( m.datenverfuegbarkeit|tex )))
+((* endif *))
+((* if m.ki_erklaerung *))
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+((( m.ki_erklaerung|tex )))
+((* endif *))
+((* if anhang *))
+
+\appendix
+((( anhang )))
+((* endif *))
+((* if literatur *))
+
+\bibliographystyle{elsarticle-num}
+\bibliography{literatur}
+((* endif *))
+
+\end{document}

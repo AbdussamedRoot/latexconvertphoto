@@ -1,0 +1,61 @@
+((= Notiz2Paper: Präsentation mit Beamer =))
+\documentclass[aspectratio=((( opt.format ))),11pt]{beamer}
+\usepackage[T1]{fontenc}
+((* if opt.schrift in ['stix', 'libertinus'] *))
+\usefonttheme{serif}
+((* endif *))
+((* include "schrift.tex.j2" *))
+\usepackage[((( babel )))]{babel}
+\usepackage{amsmath,amssymb}
+((* include "farben.tex.j2" *))
+\definecolor{nzpmerke}{HTML}{C0504D}
+\usetheme{default}
+\setbeamercolor{structure}{fg=nzpfarbe1}
+\setbeamercolor{frametitle}{fg=white,bg=nzpfarbe1}
+\setbeamercolor{title}{fg=white,bg=nzpfarbe1}
+\setbeamercolor{block title}{fg=white,bg=nzpfarbe1}
+\setbeamercolor{block body}{bg=nzpfarbe3}
+\setbeamercolor{block title alerted}{fg=white,bg=nzpmerke}
+\setbeamercolor{block body alerted}{bg=nzpmerke!8}
+\setbeamercolor{block title example}{fg=white,bg=nzpfarbe2}
+\setbeamercolor{block body example}{bg=nzpfarbe3}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=0.8em]{frametitle}\usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+\setbeamertemplate{caption}[numbered]
+\newcommand{\nzptitel}[2]{#1\if\relax\detokenize{#2}\relax\else: #2\fi}
+\newenvironment{nzpdefinition}[1]{\begin{block}{\nzptitel{((( t.definition )))}{#1}}}{\end{block}}
+\newenvironment{nzpsatz}[1]{\begin{block}{\nzptitel{((( t.satz )))}{#1}}}{\end{block}}
+\newenvironment{nzpmerke}[1]{\begin{alertblock}{\nzptitel{((( t.merke )))}{#1}}}{\end{alertblock}}
+\newenvironment{nzpbeispiel}[1]{\begin{exampleblock}{\nzptitel{((( t.beispiel )))}{#1}}}{\end{exampleblock}}
+\newenvironment{nzpaufgabe}[1]{\begin{block}{\nzptitel{((( t.aufgabe )))}{#1}}}{\end{block}}
+\newenvironment{nzploesung}[1]{\begin{exampleblock}{\nzptitel{((( t.loesung )))}{#1}}}{\end{exampleblock}}
+\newcommand{\nzpbox}[1]{\colorbox{nzpfarbe3}{$\displaystyle #1$}}
+((* include "befehle.tex.j2" *))
+
+\title{((( m.titel|tex )))}
+((* if m.untertitel *))
+\subtitle{((( m.untertitel|tex )))}
+((* endif *))
+\author{((( m.autoren|map(attribute='name')|map('tex')|join(' \\and ') )))}
+((* if m.affiliationen *))
+\institute{((( m.affiliationen|map('tex')|join(' \\and ') )))}
+((* endif *))
+\date{((( m.datum|tex if m.datum else '\\today' )))}
+
+\begin{document}
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+((( koerper )))
+((* if literatur *))
+\begin{frame}[allowframebreaks]{((( t.literatur )))}
+\footnotesize
+\bibliographystyle{unsrt}
+\bibliography{literatur}
+\end{frame}
+((* endif *))
+\end{document}

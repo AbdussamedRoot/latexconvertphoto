@@ -1,0 +1,134 @@
+{
+ "id": "arxiv",
+ "name": "arXiv-Preprint",
+ "kategorie": "journal",
+ "rang": 90,
+ "beschreibung": "Schlichter Preprint (article) ohne Verlagsklasse, ein- oder zweispaltig, mit ORCID und Literatur.",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "en",
+ "engine": "pdflatex",
+ "klassen": [],
+ "optionen": {
+  "spalten": {
+   "name": "Spalten",
+   "werte": [
+    1,
+    2
+   ],
+   "standard": 1
+  },
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "de",
+    "en"
+   ],
+   "standard": "en",
+   "namen": {
+    "de": "Deutsch",
+    "en": "Englisch"
+   }
+  },
+  "schrift": {
+   "name": "Schrift",
+   "werte": [
+    "cm",
+    "lm",
+    "stix",
+    "libertinus"
+   ],
+   "standard": "lm",
+   "namen": {
+    "cm": "Computer Modern",
+    "lm": "Latin Modern",
+    "stix": "STIX",
+    "libertinus": "Libertinus"
+   }
+  },
+  "gleichungen_pro_abschnitt": {
+   "name": "Gleichungen pro Abschnitt nummerieren",
+   "werte": [
+    false,
+    true
+   ],
+   "standard": false
+  },
+  "farben": {
+   "name": "Farbschema",
+   "werte": [
+    "blau",
+    "gruen",
+    "rot",
+    "lila",
+    "petrol",
+    "grau"
+   ],
+   "standard": "blau",
+   "namen": {
+    "blau": "Blau",
+    "gruen": "Grün",
+    "rot": "Rot",
+    "lila": "Lila",
+    "petrol": "Petrol",
+    "grau": "Grau (druckfreundlich)"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "einspaltig",
+   "name": "arXiv-Preprint · einspaltig",
+   "optionen": {
+    "spalten": 1
+   }
+  },
+  {
+   "id": "zweispaltig",
+   "name": "arXiv-Preprint · zweispaltig",
+   "optionen": {
+    "spalten": 2
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren",
+   "abstract"
+  ],
+  "optional": [
+   "affiliationen",
+   "schluesselwoerter",
+   "datum",
+   "danksagung",
+   "foerderung",
+   "datenverfuegbarkeit",
+   "ki_erklaerung"
+  ],
+  "autor": [
+   "name",
+   "email",
+   "orcid",
+   "affiliationen",
+   "korrespondierend"
+  ]
+ },
+ "limits": {
+  "abstract_zeichen": 1920
+ },
+ "hinweise": [
+  "arXiv: Abstract höchstens 1920 Zeichen, nur ASCII (Umlaute und Sonderzeichen im Abstract-Feld der Einreichung vermeiden)."
+ ],
+ "quellen": [
+  "https://info.arxiv.org/help/prep.html"
+ ]
+}

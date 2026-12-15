@@ -1,0 +1,93 @@
+{
+ "id": "plb",
+ "name": "Physics Letters B (Elsevier)",
+ "kategorie": "journal",
+ "rang": 60,
+ "beschreibung": "Offizielle Elsevier-Klasse elsarticle mit \\journal{Physics Letters B}: Preprint (einspaltig) oder Endformat (5p, zweispaltig).",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "en",
+ "engine": "pdflatex",
+ "klassen": [
+  "elsarticle"
+ ],
+ "optionen": {
+  "modus": {
+   "name": "Satz",
+   "werte": [
+    "preprint",
+    "final"
+   ],
+   "standard": "preprint",
+   "namen": {
+    "preprint": "Preprint (einspaltig, 12 pt)",
+    "final": "Endformat (5p, zweispaltig)"
+   }
+  },
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "en"
+   ],
+   "standard": "en",
+   "namen": {
+    "en": "Englisch"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "preprint",
+   "name": "Physics Letters B · Preprint",
+   "optionen": {
+    "modus": "preprint"
+   }
+  },
+  {
+   "id": "final",
+   "name": "Physics Letters B · zweispaltig",
+   "optionen": {
+    "modus": "final"
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren",
+   "affiliationen",
+   "abstract",
+   "schluesselwoerter"
+  ],
+  "optional": [
+   "schluesselwoerter",
+   "danksagung",
+   "foerderung",
+   "datenverfuegbarkeit",
+   "ki_erklaerung"
+  ],
+  "autor": [
+   "name",
+   "email",
+   "orcid",
+   "affiliationen",
+   "korrespondierend"
+  ]
+ },
+ "limits": {
+  "abstract_woerter": 250,
+  "richtwert": true
+ },
+ "quellen": [
+  "https://www.sciencedirect.com/journal/physics-letters-b/publish/guide-for-authors",
+  "https://ctan.org/pkg/elsarticle"
+ ]
+}

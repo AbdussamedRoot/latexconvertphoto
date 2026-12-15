@@ -1,0 +1,25 @@
+((* if m.danksagung or m.foerderung *))
+
+\section*{((( t.danksagung )))}
+((( m.danksagung|tex )))((* if m.foerderung *)) ((( m.foerderung|tex )))((* endif *))
+((* endif *))
+((* if m.datenverfuegbarkeit *))
+
+\section*{((( t.daten )))}
+((( m.datenverfuegbarkeit|tex )))
+((* endif *))
+((* if m.ki_erklaerung *))
+
+\section*{((( t.ki )))}
+((( m.ki_erklaerung|tex )))
+((* endif *))
+((* if anhang *))
+
+\appendix
+((( anhang )))
+((* endif *))
+((* if literatur *))
+
+\bibliographystyle{unsrtnat}
+\bibliography{literatur}
+((* endif *))

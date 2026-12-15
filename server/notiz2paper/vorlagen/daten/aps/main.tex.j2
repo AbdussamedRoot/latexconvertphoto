@@ -1,0 +1,60 @@
+((= Notiz2Paper: APS Physical Review mit der offiziellen Klasse REVTeX 4.2 =))
+\documentclass[((( opt.modus ))),aps,((( 'physrev' if opt.journal == 'prresearch' else opt.journal ))),amsmath,amssymb,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+((* include "befehle.tex.j2" *))
+
+\begin{document}
+
+\title{((( m.titel|tex )))}
+((* for a in m.autoren *))
+\author{((( a.name|tex )))}
+((* if a.email *))
+\email{((( a.email|tex )))}
+((* endif *))
+((* for i in a.affiliationen *))
+\affiliation{((( m.affiliationen[i]|tex )))}
+((* endfor *))
+((* endfor *))
+\date{\today}
+
+\begin{abstract}
+((( m.abstract|tex )))
+\end{abstract}
+((* if m.schluesselwoerter *))
+\keywords{((( m.schluesselwoerter|map('tex')|join(', ') )))}
+((* endif *))
+\maketitle
+
+((( koerper )))
+((* if m.datenverfuegbarkeit *))
+
+\section*{Data availability}
+((( m.datenverfuegbarkeit|tex )))
+((* endif *))
+((* if m.ki_erklaerung *))
+
+\section*{Use of AI tools}
+((( m.ki_erklaerung|tex )))
+((* endif *))
+((* if m.danksagung or m.foerderung *))
+
+\begin{acknowledgments}
+((( m.danksagung|tex )))((* if m.foerderung *)) ((( m.foerderung|tex )))((* endif *))
+
+\end{acknowledgments}
+((* endif *))
+((* if anhang *))
+
+\appendix
+((( anhang )))
+((* endif *))
+((* if literatur *))
+
+\bibliography{literatur}
+((* endif *))
+
+\end{document}

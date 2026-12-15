@@ -1,0 +1,31 @@
+((= Notiz2Paper: Formelsammlung / Spickzettel, mehrspaltig und kompakt =))
+\documentclass[fontsize=((( '9pt' if opt.schriftgroesse == 'klein' else '10pt' ))),a4paper((* if opt.querformat *)),landscape((* endif *))]{scrartcl}
+((* include "schule_kopf.tex.j2" *))
+\usepackage[a4paper((* if opt.querformat *)),landscape((* endif *)),margin=1cm]{geometry}
+\usepackage{multicol}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=nzpfarbe1,citecolor=nzpfarbe1,urlcolor=nzpfarbe1]{hyperref}
+\setlength{\columnsep}{0.6cm}
+\setlength{\columnseprule}{0.2pt}
+\setcounter{secnumdepth}{0}
+\RedeclareSectionCommand[beforeskip=6pt,afterskip=2pt,font=\normalsize\bfseries\color{nzpfarbe1}]{section}
+\AtBeginDocument{\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{2pt}}
+\pagestyle{empty}
+((* include "befehle.tex.j2" *))
+
+\begin{document}
+\begin{center}
+{\large\bfseries ((( 'Formelsammlung' if sprache == 'de' else 'Formula sheet' )))((* if m.titel *)): ((( m.titel|tex )))((* endif *))}
+\end{center}
+\begin{multicols}{((( opt.spalten )))}
+((( koerper )))
+((* if anhang *))
+((( anhang )))
+((* endif *))
+\end{multicols}
+((* if literatur *))
+\bibliographystyle{unsrtnat}
+\bibliography{literatur}
+((* endif *))
+\end{document}

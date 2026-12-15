@@ -1,0 +1,107 @@
+{
+ "id": "mitschrift",
+ "name": "Vorlesungsmitschrift",
+ "kategorie": "schule",
+ "rang": 20,
+ "beschreibung": "Mitschrift mit Kopfzeile (Fach, Dozent, Datum) und breitem Rand für Randnotizen.",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "de",
+ "engine": "pdflatex",
+ "klassen": [
+  "koma-script",
+  "tcolorbox"
+ ],
+ "optionen": {
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "de",
+    "en"
+   ],
+   "standard": "de",
+   "namen": {
+    "de": "Deutsch",
+    "en": "Englisch"
+   }
+  },
+  "schrift": {
+   "name": "Schrift",
+   "werte": [
+    "cm",
+    "lm",
+    "stix",
+    "libertinus"
+   ],
+   "standard": "lm",
+   "namen": {
+    "cm": "Computer Modern",
+    "lm": "Latin Modern",
+    "stix": "STIX",
+    "libertinus": "Libertinus"
+   }
+  },
+  "farben": {
+   "name": "Farbschema",
+   "werte": [
+    "blau",
+    "gruen",
+    "rot",
+    "lila",
+    "petrol",
+    "grau"
+   ],
+   "standard": "blau",
+   "namen": {
+    "blau": "Blau",
+    "gruen": "Grün",
+    "rot": "Rot",
+    "lila": "Lila",
+    "petrol": "Petrol",
+    "grau": "Grau (druckfreundlich)"
+   }
+  },
+  "gleichungen_pro_abschnitt": {
+   "name": "Gleichungen pro Abschnitt nummerieren",
+   "werte": [
+    false,
+    true
+   ],
+   "standard": true
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "standard",
+   "name": "Vorlesungsmitschrift",
+   "optionen": {}
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "fach"
+  ],
+  "optional": [
+   "untertitel",
+   "kurztitel",
+   "autoren",
+   "schule",
+   "fach",
+   "kurs",
+   "lehrkraft",
+   "datum"
+  ],
+  "autor": [
+   "name"
+  ]
+ }
+}

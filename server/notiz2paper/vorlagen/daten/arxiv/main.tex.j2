@@ -1,0 +1,68 @@
+((= Notiz2Paper: arXiv-Preprint (article, ohne Verlagsklasse) =))
+\documentclass[11pt,a4paper((* if opt.spalten == 2 *)),twocolumn((* endif *))]{article}
+\usepackage[T1]{fontenc}
+((* include "schrift.tex.j2" *))
+\usepackage[((( babel )))]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+((* include "farben.tex.j2" *))
+\usepackage[a4paper,margin=((( '1.7cm' if opt.spalten == 2 else '2.5cm' )))]{geometry}
+\usepackage{authblk}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=nzpfarbe1,citecolor=nzpfarbe1,urlcolor=nzpfarbe1]{hyperref}
+\usepackage{orcidlink}
+((* include "befehle.tex.j2" *))
+((* if opt.gleichungen_pro_abschnitt *))
+\numberwithin{equation}{section}
+((* endif *))
+
+\title{((( m.titel|tex )))}
+((* for a in m.autoren *))
+\author[((* for i in a.affiliationen *))((( i + 1 )))((* if not loop.last *)),((* endif *))((* endfor *))]{((( a.name|tex )))((* if a.orcid *))\,\orcidlink{((( a.orcid )))}((* endif *))((* if a.email *))\thanks{\href{mailto:((( a.email )))}{((( a.email|tex )))}}((* endif *))}
+((* endfor *))
+((* for aff in m.affiliationen *))
+\affil[((( loop.index )))]{((( aff|tex )))}
+((* endfor *))
+\date{((( m.datum|tex if m.datum else '\\today' )))}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+((( m.abstract|tex )))
+((* if m.schluesselwoerter *))
+
+\medskip\noindent\textbf{((( t.schluesselwoerter ))):} ((( m.schluesselwoerter|map('tex')|join(', ') )))
+((* endif *))
+\end{abstract}
+
+((( koerper )))
+((* if m.danksagung or m.foerderung *))
+
+\section*{((( t.danksagung )))}
+((( m.danksagung|tex )))((* if m.foerderung *)) ((( m.foerderung|tex )))((* endif *))
+((* endif *))
+((* if m.datenverfuegbarkeit *))
+
+\section*{((( t.daten )))}
+((( m.datenverfuegbarkeit|tex )))
+((* endif *))
+((* if m.ki_erklaerung *))
+
+\section*{((( t.ki )))}
+((( m.ki_erklaerung|tex )))
+((* endif *))
+((* if anhang *))
+
+\appendix
+((( anhang )))
+((* endif *))
+((* if literatur *))
+
+\bibliographystyle{unsrtnat}
+\bibliography{literatur}
+((* endif *))
+
+\end{document}

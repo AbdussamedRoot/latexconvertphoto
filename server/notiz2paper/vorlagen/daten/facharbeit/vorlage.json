@@ -1,0 +1,160 @@
+{
+ "id": "facharbeit",
+ "name": "Facharbeit (Gymnasium)",
+ "kategorie": "schule",
+ "rang": 50,
+ "beschreibung": "Deckblatt, Inhaltsverzeichnis, 1,5-zeilig mit Korrekturrand, Literaturverzeichnis und Selbstständigkeitserklärung.",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "de",
+ "engine": "pdflatex",
+ "klassen": [
+  "koma-script",
+  "biblatex"
+ ],
+ "optionen": {
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "de",
+    "en"
+   ],
+   "standard": "de",
+   "namen": {
+    "de": "Deutsch",
+    "en": "Englisch"
+   }
+  },
+  "schrift": {
+   "name": "Schrift",
+   "werte": [
+    "stix",
+    "lm",
+    "cm",
+    "libertinus",
+    "arial"
+   ],
+   "standard": "stix",
+   "namen": {
+    "stix": "STIX (wie Times, 12 pt)",
+    "lm": "Latin Modern (12 pt)",
+    "cm": "Computer Modern (12 pt)",
+    "libertinus": "Libertinus (12 pt)",
+    "arial": "Helvetica (wie Arial, 11 pt)"
+   }
+  },
+  "korrekturrand": {
+   "name": "Korrekturrand",
+   "werte": [
+    "rechts",
+    "links",
+    "keiner"
+   ],
+   "standard": "rechts",
+   "namen": {
+    "rechts": "rechts 4 cm",
+    "links": "links 4 cm",
+    "keiner": "kein (2,5 cm)"
+   }
+  },
+  "zeilenabstand": {
+   "name": "Zeilenabstand",
+   "werte": [
+    "1,5",
+    "1"
+   ],
+   "standard": "1,5"
+  },
+  "zitierweise": {
+   "name": "Zitierweise",
+   "werte": [
+    "nummern",
+    "autor-jahr",
+    "fussnoten"
+   ],
+   "standard": "nummern",
+   "namen": {
+    "nummern": "Nummern [1]",
+    "autor-jahr": "Autor und Jahr (Kurzbeleg)",
+    "fussnoten": "Fußnoten"
+   }
+  },
+  "gleichungen_pro_abschnitt": {
+   "name": "Gleichungen pro Abschnitt nummerieren",
+   "werte": [
+    false,
+    true
+   ],
+   "standard": false
+  },
+  "farben": {
+   "name": "Farbschema",
+   "werte": [
+    "blau",
+    "gruen",
+    "rot",
+    "lila",
+    "petrol",
+    "grau"
+   ],
+   "standard": "grau",
+   "namen": {
+    "blau": "Blau",
+    "gruen": "Grün",
+    "rot": "Rot",
+    "lila": "Lila",
+    "petrol": "Petrol",
+    "grau": "Grau (druckfreundlich)"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "standard",
+   "name": "Facharbeit",
+   "optionen": {}
+  },
+  {
+   "id": "fussnoten",
+   "name": "Facharbeit · Zitate in Fußnoten",
+   "optionen": {
+    "zitierweise": "fussnoten"
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren",
+   "schule",
+   "fach",
+   "lehrkraft",
+   "datum"
+  ],
+  "optional": [
+   "untertitel",
+   "kurs",
+   "schuljahr",
+   "ort",
+   "ki_erklaerung"
+  ],
+  "autor": [
+   "name"
+  ]
+ },
+ "hinweise": [
+  "Die Vorgaben (Umfang meist 8–15 Textseiten, Ränder, Schrift, Zitierweise) hängen von Bundesland und Schule ab. Gleiche die Einstellungen mit den Hinweisen deiner Schule ab."
+ ],
+ "quellen": [
+  "https://www.stiftkeppel.de/schule/content/Handreichung_zur_Facharbeit.pdf",
+  "https://cms.sachsen.schule/fileadmin/_special/gruppen/333/PDF-Links/Formulare/Handreichung_Facharbeit_2016.pdf"
+ ]
+}

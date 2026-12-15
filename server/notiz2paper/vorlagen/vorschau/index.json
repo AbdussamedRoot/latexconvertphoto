@@ -1,0 +1,261 @@
+[
+ {
+  "vorlage": "aps",
+  "variante": "prd-reprint",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prd-preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prl-reprint",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prl-preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prx-reprint",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prx-preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prresearch-reprint",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prresearch-preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "pra-reprint",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "pra-preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prb-reprint",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prb-preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prc-reprint",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "prc-preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "pre-reprint",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "pre-preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "rmp-reprint",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "aps",
+  "variante": "rmp-preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "jmp",
+  "variante": "reprint",
+  "ok": true,
+  "seiten": 3,
+  "fehler": []
+ },
+ {
+  "vorlage": "jmp",
+  "variante": "preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "plb",
+  "variante": "preprint",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "plb",
+  "variante": "final",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "arxiv",
+  "variante": "einspaltig",
+  "ok": true,
+  "seiten": 3,
+  "fehler": []
+ },
+ {
+  "vorlage": "arxiv",
+  "variante": "zweispaltig",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "lernskript",
+  "variante": "standard",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "lernskript",
+  "variante": "gruen",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "mitschrift",
+  "variante": "standard",
+  "ok": true,
+  "seiten": 3,
+  "fehler": []
+ },
+ {
+  "vorlage": "uebungsblatt",
+  "variante": "mit-loesungen",
+  "ok": true,
+  "seiten": 1,
+  "fehler": []
+ },
+ {
+  "vorlage": "uebungsblatt",
+  "variante": "ohne-loesungen",
+  "ok": true,
+  "seiten": 1,
+  "fehler": []
+ },
+ {
+  "vorlage": "formelsammlung",
+  "variante": "hoch",
+  "ok": true,
+  "seiten": 1,
+  "fehler": []
+ },
+ {
+  "vorlage": "formelsammlung",
+  "variante": "quer",
+  "ok": true,
+  "seiten": 1,
+  "fehler": []
+ },
+ {
+  "vorlage": "facharbeit",
+  "variante": "standard",
+  "ok": true,
+  "seiten": 6,
+  "fehler": []
+ },
+ {
+  "vorlage": "facharbeit",
+  "variante": "fussnoten",
+  "ok": true,
+  "seiten": 6,
+  "fehler": []
+ },
+ {
+  "vorlage": "beamer",
+  "variante": "16zu9",
+  "ok": true,
+  "seiten": 11,
+  "fehler": []
+ },
+ {
+  "vorlage": "beamer",
+  "variante": "4zu3",
+  "ok": true,
+  "seiten": 11,
+  "fehler": []
+ },
+ {
+  "vorlage": "poster",
+  "variante": "a0-hoch",
+  "ok": true,
+  "seiten": 1,
+  "fehler": []
+ },
+ {
+  "vorlage": "poster",
+  "variante": "a1-quer",
+  "ok": true,
+  "seiten": 1,
+  "fehler": []
+ }
+]

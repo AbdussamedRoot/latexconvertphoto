@@ -38,5 +38,9 @@ n2p = "notiz2paper.cli:main"
 [tool.setuptools.packages.find]
 include = ["notiz2paper*"]
 
+[tool.setuptools.package-data]
+"notiz2paper.vorlagen" = ["daten/**/*", "vorschau/**/*"]
+"notiz2paper.synth" = ["data/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

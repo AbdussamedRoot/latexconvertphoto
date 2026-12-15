@@ -1,0 +1,121 @@
+{
+ "id": "lernskript",
+ "name": "Lernskript",
+ "kategorie": "schule",
+ "rang": 10,
+ "beschreibung": "Zum Lernen: farbige Kästen für Definition, Satz, Beweis, Merke und Beispiel. Deine Ergänzungen sind mit [E] markiert.",
+ "stil": "artikel",
+ "beispiel": "lernskript",
+ "beispiel_sprache": "de",
+ "engine": "pdflatex",
+ "klassen": [
+  "koma-script",
+  "tcolorbox"
+ ],
+ "optionen": {
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "de",
+    "en"
+   ],
+   "standard": "de",
+   "namen": {
+    "de": "Deutsch",
+    "en": "Englisch"
+   }
+  },
+  "spalten": {
+   "name": "Spalten",
+   "werte": [
+    1,
+    2
+   ],
+   "standard": 1
+  },
+  "schrift": {
+   "name": "Schrift",
+   "werte": [
+    "cm",
+    "lm",
+    "stix",
+    "libertinus"
+   ],
+   "standard": "lm",
+   "namen": {
+    "cm": "Computer Modern",
+    "lm": "Latin Modern",
+    "stix": "STIX",
+    "libertinus": "Libertinus"
+   }
+  },
+  "farben": {
+   "name": "Farbschema",
+   "werte": [
+    "blau",
+    "gruen",
+    "rot",
+    "lila",
+    "petrol",
+    "grau"
+   ],
+   "standard": "blau",
+   "namen": {
+    "blau": "Blau",
+    "gruen": "Grün",
+    "rot": "Rot",
+    "lila": "Lila",
+    "petrol": "Petrol",
+    "grau": "Grau (druckfreundlich)"
+   }
+  },
+  "gleichungen_pro_abschnitt": {
+   "name": "Gleichungen pro Abschnitt nummerieren",
+   "werte": [
+    false,
+    true
+   ],
+   "standard": false
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "standard",
+   "name": "Lernskript",
+   "optionen": {}
+  },
+  {
+   "id": "gruen",
+   "name": "Lernskript · grün",
+   "optionen": {
+    "farben": "gruen"
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel"
+  ],
+  "optional": [
+   "untertitel",
+   "kurztitel",
+   "autoren",
+   "schule",
+   "fach",
+   "kurs",
+   "lehrkraft",
+   "datum"
+  ],
+  "autor": [
+   "name"
+  ]
+ }
+}

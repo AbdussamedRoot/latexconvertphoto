@@ -1,0 +1,92 @@
+{
+ "id": "jmp",
+ "name": "Journal of Mathematical Physics (AIP)",
+ "kategorie": "journal",
+ "rang": 20,
+ "beschreibung": "REVTeX 4.2 mit den AIP-Optionen aip,jmp, wie von AIP Publishing vorgesehen.",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "en",
+ "engine": "pdflatex",
+ "klassen": [
+  "revtex"
+ ],
+ "optionen": {
+  "modus": {
+   "name": "Satz",
+   "werte": [
+    "reprint",
+    "preprint"
+   ],
+   "standard": "reprint",
+   "namen": {
+    "reprint": "zweispaltig (Reprint)",
+    "preprint": "einspaltig (Preprint)"
+   }
+  },
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "en"
+   ],
+   "standard": "en",
+   "namen": {
+    "en": "Englisch"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "reprint",
+   "name": "J. Math. Phys. · zweispaltig (Reprint)",
+   "optionen": {
+    "modus": "reprint"
+   }
+  },
+  {
+   "id": "preprint",
+   "name": "J. Math. Phys. · einspaltig (Preprint)",
+   "optionen": {
+    "modus": "preprint"
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren",
+   "affiliationen",
+   "abstract"
+  ],
+  "optional": [
+   "schluesselwoerter",
+   "danksagung",
+   "foerderung",
+   "datenverfuegbarkeit",
+   "ki_erklaerung"
+  ],
+  "autor": [
+   "name",
+   "email",
+   "orcid",
+   "affiliationen",
+   "korrespondierend"
+  ]
+ },
+ "limits": {
+  "abstract_woerter": 250,
+  "richtwert": true
+ },
+ "quellen": [
+  "https://ctan.org/pkg/revtex",
+  "https://publishing.aip.org/resources/researchers/author-instructions/"
+ ]
+}

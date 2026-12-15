@@ -1,0 +1,114 @@
+{
+ "id": "beamer",
+ "name": "Präsentation (Beamer)",
+ "kategorie": "praesentation",
+ "rang": 10,
+ "beschreibung": "Folien im Format 16:9 oder 4:3; jeder Abschnitt wird auf passende Folien verteilt.",
+ "stil": "folien",
+ "beispiel": "artikel",
+ "beispiel_sprache": "de",
+ "engine": "pdflatex",
+ "klassen": [
+  "beamer"
+ ],
+ "optionen": {
+  "format": {
+   "name": "Format",
+   "werte": [
+    "169",
+    "43"
+   ],
+   "standard": "169",
+   "namen": {
+    "169": "16:9",
+    "43": "4:3"
+   }
+  },
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "de",
+    "en"
+   ],
+   "standard": "de",
+   "namen": {
+    "de": "Deutsch",
+    "en": "Englisch"
+   }
+  },
+  "schrift": {
+   "name": "Schrift",
+   "werte": [
+    "sans",
+    "lm",
+    "stix",
+    "libertinus"
+   ],
+   "standard": "sans",
+   "namen": {
+    "sans": "Standard (serifenlos)",
+    "lm": "Latin Modern Sans",
+    "stix": "STIX",
+    "libertinus": "Libertinus"
+   }
+  },
+  "farben": {
+   "name": "Farbschema",
+   "werte": [
+    "blau",
+    "gruen",
+    "rot",
+    "lila",
+    "petrol",
+    "grau"
+   ],
+   "standard": "blau",
+   "namen": {
+    "blau": "Blau",
+    "gruen": "Grün",
+    "rot": "Rot",
+    "lila": "Lila",
+    "petrol": "Petrol",
+    "grau": "Grau (druckfreundlich)"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "16zu9",
+   "name": "Präsentation · 16:9",
+   "optionen": {
+    "format": "169"
+   }
+  },
+  {
+   "id": "4zu3",
+   "name": "Präsentation · 4:3",
+   "optionen": {
+    "format": "43"
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren"
+  ],
+  "optional": [
+   "untertitel",
+   "affiliationen",
+   "datum"
+  ],
+  "autor": [
+   "name"
+  ]
+ }
+}

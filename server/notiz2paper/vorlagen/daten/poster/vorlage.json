@@ -1,0 +1,133 @@
+{
+ "id": "poster",
+ "name": "Wissenschaftliches Poster",
+ "kategorie": "praesentation",
+ "rang": 20,
+ "beschreibung": "Poster in A0 oder A1, hoch oder quer; die Abschnitte werden auf Spalten verteilt.",
+ "stil": "poster",
+ "beispiel": "artikel",
+ "beispiel_sprache": "de",
+ "engine": "pdflatex",
+ "klassen": [
+  "tikzposter"
+ ],
+ "optionen": {
+  "format": {
+   "name": "Format",
+   "werte": [
+    "a0",
+    "a1"
+   ],
+   "standard": "a0",
+   "namen": {
+    "a0": "A0",
+    "a1": "A1"
+   }
+  },
+  "ausrichtung": {
+   "name": "Ausrichtung",
+   "werte": [
+    "hochformat",
+    "querformat"
+   ],
+   "standard": "hochformat"
+  },
+  "spalten": {
+   "name": "Spalten",
+   "werte": [
+    2,
+    3,
+    4
+   ],
+   "standard": 2
+  },
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "de",
+    "en"
+   ],
+   "standard": "de",
+   "namen": {
+    "de": "Deutsch",
+    "en": "Englisch"
+   }
+  },
+  "schrift": {
+   "name": "Schrift",
+   "werte": [
+    "cm",
+    "lm",
+    "stix",
+    "libertinus"
+   ],
+   "standard": "lm",
+   "namen": {
+    "cm": "Computer Modern",
+    "lm": "Latin Modern",
+    "stix": "STIX",
+    "libertinus": "Libertinus"
+   }
+  },
+  "farben": {
+   "name": "Farbschema",
+   "werte": [
+    "blau",
+    "gruen",
+    "rot",
+    "lila",
+    "petrol",
+    "grau"
+   ],
+   "standard": "blau",
+   "namen": {
+    "blau": "Blau",
+    "gruen": "Grün",
+    "rot": "Rot",
+    "lila": "Lila",
+    "petrol": "Petrol",
+    "grau": "Grau (druckfreundlich)"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "a0-hoch",
+   "name": "Poster · A0 hoch",
+   "optionen": {
+    "format": "a0",
+    "ausrichtung": "hochformat",
+    "spalten": 2
+   }
+  },
+  {
+   "id": "a1-quer",
+   "name": "Poster · A1 quer",
+   "optionen": {
+    "format": "a1",
+    "ausrichtung": "querformat",
+    "spalten": 3
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren"
+  ],
+  "optional": [
+   "affiliationen"
+  ],
+  "autor": [
+   "name"
+  ]
+ }
+}

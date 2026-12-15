@@ -1,0 +1,54 @@
+((= Notiz2Paper: Lernskript (KOMA-Script) mit farbigen Kästen; Ergänzungen sind mit [E] markiert =))
+\documentclass[11pt,a4paper,parskip=half((* if opt.spalten == 2 *)),twocolumn((* endif *))]{scrartcl}
+((* include "schule_kopf.tex.j2" *))
+\usepackage[a4paper,margin=2.2cm,headheight=15pt]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{scrlayer-scrpage}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=nzpfarbe1,citecolor=nzpfarbe1,urlcolor=nzpfarbe1]{hyperref}
+((* if opt.gleichungen_pro_abschnitt *))
+\numberwithin{equation}{section}
+((* endif *))
+\addtokomafont{disposition}{\color{nzpfarbe1}}
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ihead{((( m.fach|tex )))((* if m.kurs *)) · ((( m.kurs|tex )))((* endif *))}
+\ohead{((( (m.kurztitel or m.titel)|tex )))}
+\cfoot*{\pagemark}
+
+% Kästen
+\newcommand{\nzptitel}[2]{#1\if\relax\detokenize{#2}\relax\else: #2\fi}
+\tcbset{nzpbasis/.style={enhanced,breakable,before skip=8pt,after skip=8pt,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt}}
+\newtcolorbox{nzpdefinition}[1]{nzpbasis,colframe=nzpfarbe1,colback=nzpfarbe3,coltitle=white,title={\nzptitel{((( t.definition )))}{#1}}}
+\newtcolorbox{nzpsatz}[1]{nzpbasis,colframe=nzpfarbe2,colback=white,coltitle=white,title={\nzptitel{((( t.satz )))}{#1}}}
+\newtcolorbox{nzpmerke}[1]{nzpbasis,colframe=nzpmerke,colback=nzpmerke!6,coltitle=white,title={\nzptitel{((( t.merke )))}{#1}}}
+\newtcolorbox{nzpbeispiel}[1]{nzpbasis,frame hidden,borderline west={3pt}{0pt}{nzpfarbe2},colback=nzpfarbe3!60,coltitle=nzpfarbe1,attach title to upper={\ },title={\nzptitel{((( t.beispiel )))}{#1}.}}
+\newtcolorbox{nzpbemerkung}[1]{nzpbasis,frame hidden,colback=black!5,coltitle=black,fontupper=\small,attach title to upper={\ },title={\nzptitel{((( t.bemerkung )))}{#1}.}}
+\newtcolorbox{nzpaufgabe}[1]{nzpbasis,colframe=nzpfarbe1,colback=white,coltitle=white,title={\nzptitel{((( t.aufgabe )))}{#1}}}
+\newtcolorbox{nzploesung}[1]{nzpbasis,colframe=nzpfarbe2,colback=nzpfarbe3,coltitle=white,title={\nzptitel{((( t.loesung )))}{#1}}}
+\newenvironment{nzpbeweis}[1]{\par\smallskip\noindent\textit{\nzptitel{((( t.beweis )))}{#1}.}\ }{\hfill$\square$\par\smallskip}
+\newcommand{\nzpbox}[1]{\tcbhighmath[colback=nzpfarbe3,colframe=nzpfarbe1,boxrule=0.8pt,arc=2pt]{#1}}
+\newcommand{\nzpergaenzung}[1]{\textcolor{nzpfarbe2}{\textbf{[E]}}\nobreakspace#1}
+((* include "befehle.tex.j2" *))
+
+((* if m.fach *))
+\subject{((( m.fach|tex )))}
+((* endif *))
+\title{((( m.titel|tex )))}
+((* if m.untertitel *))
+\subtitle{((( m.untertitel|tex )))}
+((* endif *))
+\author{((( m.autoren|map(attribute='name')|map('tex')|join(' \\and ') )))}
+\date{((( m.datum|tex if m.datum else '\\today' )))}
+
+\begin{document}
+\maketitle
+((* if '\\nzpergaenzung' in koerper *))
+\begin{center}\small\textcolor{nzpfarbe2}{\textbf{[E]}} = ((( 'Ergänzung, steht nicht in den Notizen' if sprache == 'de' else 'addition, not in the original notes' )))\end{center}
+((* endif *))
+
+((( koerper )))
+((* include "schluss.tex.j2" *))
+
+\end{document}

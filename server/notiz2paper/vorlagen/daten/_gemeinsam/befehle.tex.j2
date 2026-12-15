@@ -1,0 +1,14 @@
+% --- Notiz2Paper: Markierungen und Kästen (die Vorlage kann alles vorher selbst definieren) ---
+\providecommand{\nzpunleserlich}{\ifmmode\boxed{\textcolor{red}{?}}\else\fbox{\textcolor{red}{?}}\fi}
+\providecommand{\nzpunsicher}[2]{\textcolor{orange}{#1}\textcolor{gray}{\,[#2]}}
+\providecommand{\nzppruefen}[1]{}
+\providecommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+\providecommand{\nzpbox}[1]{\boxed{#1}}
+\providecommand{\nzpergaenzung}[1]{#1}
+\providecommand{\nzprandnotiz}[1]{\footnote{#1}}
+\makeatletter
+\providecommand{\nzp@kasten}[2]{\par\medskip\noindent\textbf{#1\if\relax\detokenize{#2}\relax\else\ (#2)\fi.}\ }
+((* for typ in ['definition', 'satz', 'beweis', 'merke', 'beispiel', 'bemerkung', 'aufgabe', 'loesung'] *))
+\@ifundefined{nzp((( typ )))}{\newenvironment{nzp((( typ )))}[1]{\nzp@kasten{((( t[typ] )))}{#1}}{((* if typ == 'beweis' *))\hfill$\square$((* endif *))\par\medskip}}{}
+((* endfor *))
+\makeatother

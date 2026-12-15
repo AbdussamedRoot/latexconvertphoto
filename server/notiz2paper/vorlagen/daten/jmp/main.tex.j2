@@ -1,0 +1,57 @@
+((= Notiz2Paper: Journal of Mathematical Physics (AIP) mit REVTeX 4.2, Optionen aip,jmp =))
+\documentclass[aip,jmp,((( opt.modus ))),amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+((* include "befehle.tex.j2" *))
+
+\begin{document}
+
+\title{((( m.titel|tex )))}
+((* for a in m.autoren *))
+\author{((( a.name|tex )))}
+((* if a.email *))
+\email{((( a.email|tex )))}
+((* endif *))
+((* for i in a.affiliationen *))
+\affiliation{((( m.affiliationen[i]|tex )))}
+((* endfor *))
+((* endfor *))
+\date{\today}
+
+\begin{abstract}
+((( m.abstract|tex )))
+\end{abstract}
+\maketitle
+
+((( koerper )))
+((* if m.ki_erklaerung *))
+
+\section*{Use of AI tools}
+((( m.ki_erklaerung|tex )))
+((* endif *))
+((* if m.danksagung or m.foerderung *))
+
+\begin{acknowledgments}
+((( m.danksagung|tex )))((* if m.foerderung *)) ((( m.foerderung|tex )))((* endif *))
+
+\end{acknowledgments}
+((* endif *))
+((* if m.datenverfuegbarkeit *))
+
+\section*{Data Availability Statement}
+((( m.datenverfuegbarkeit|tex )))
+((* endif *))
+((* if anhang *))
+
+\appendix
+((( anhang )))
+((* endif *))
+((* if literatur *))
+
+\bibliography{literatur}
+((* endif *))
+
+\end{document}
