@@ -1,0 +1,102 @@
+{
+ "id": "cqg",
+ "name": "Classical and Quantum Gravity (IOP)",
+ "kategorie": "journal",
+ "rang": 40,
+ "beschreibung": "Offizielle IOP-Klasse iopjournal (2024), als Paper oder Letter, auf Wunsch anonymisiert.",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "en",
+ "engine": "pdflatex",
+ "klassen": [
+  "iop"
+ ],
+ "optionen": {
+  "artikeltyp": {
+   "name": "Artikelart",
+   "werte": [
+    "paper",
+    "letter"
+   ],
+   "standard": "paper",
+   "namen": {
+    "paper": "Paper",
+    "letter": "Letter"
+   }
+  },
+  "anonym": {
+   "name": "Anonymisiert (Double-blind)",
+   "werte": [
+    false,
+    true
+   ],
+   "standard": false
+  },
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "en"
+   ],
+   "standard": "en",
+   "namen": {
+    "en": "Englisch"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "paper",
+   "name": "CQG · Paper",
+   "optionen": {
+    "artikeltyp": "paper"
+   }
+  },
+  {
+   "id": "letter",
+   "name": "CQG · Letter",
+   "optionen": {
+    "artikeltyp": "letter"
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren",
+   "affiliationen",
+   "abstract"
+  ],
+  "optional": [
+   "schluesselwoerter",
+   "danksagung",
+   "foerderung",
+   "datenverfuegbarkeit",
+   "ki_erklaerung"
+  ],
+  "autor": [
+   "name",
+   "email",
+   "orcid",
+   "affiliationen",
+   "korrespondierend"
+  ]
+ },
+ "limits": {
+  "abstract_woerter": 300,
+  "richtwert": true
+ },
+ "hinweise": [
+  "IOP: „Normally the abstract text is not more than 300 words.“ (offizielles Template)"
+ ],
+ "quellen": [
+  "https://publishingsupport.iopscience.iop.org/questions/latex-template/"
+ ]
+}

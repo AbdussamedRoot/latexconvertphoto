@@ -1,0 +1,76 @@
+{
+ "id": "grg",
+ "name": "General Relativity and Gravitation (Springer)",
+ "kategorie": "journal",
+ "rang": 50,
+ "beschreibung": "Offizielle Springer-Nature-Klasse sn-jnl mit dem Literaturstil sn-mathphys-num.",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "en",
+ "engine": "pdflatex",
+ "klassen": [
+  "sn-jnl"
+ ],
+ "optionen": {
+  "spalten": {
+   "name": "Spalten",
+   "werte": [
+    1,
+    2
+   ],
+   "standard": 1
+  },
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "en"
+   ],
+   "standard": "en",
+   "namen": {
+    "en": "Englisch"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "standard",
+   "name": "Gen. Relativ. Gravit.",
+   "optionen": {}
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren",
+   "affiliationen",
+   "abstract"
+  ],
+  "optional": [
+   "schluesselwoerter",
+   "danksagung",
+   "foerderung",
+   "datenverfuegbarkeit",
+   "ki_erklaerung"
+  ],
+  "autor": [
+   "name",
+   "email",
+   "orcid",
+   "affiliationen",
+   "korrespondierend"
+  ]
+ },
+ "limits": {},
+ "quellen": [
+  "https://link.springer.com/journal/10714/submission-guidelines",
+  "https://www.springernature.com/gp/authors/campaigns/latex-author-support"
+ ]
+}

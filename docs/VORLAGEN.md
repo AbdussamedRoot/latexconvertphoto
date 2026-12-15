@@ -35,7 +35,10 @@ Unsichere Stellen bleiben immer sichtbar: `\nzpunsicher{a}{b}` (beide Lesarten) 
 | Journal | J. Math. Phys. (AIP) | Reprint/Preprint | REVTeX 4.2 `aip,jmp` |
 | Journal | Physics Letters B | Preprint / Endformat 5p zweispaltig | elsarticle |
 | Journal | arXiv-Preprint | 1/2 Spalten, DE/EN, Schrift, Farbe | article |
-| Journal | JHEP, CQG, GRG, EPJC | folgen nach dem Laden der Verlagsklassen | jheppub, IOP, Springer Nature `sn-jnl` |
+| Journal | JHEP | – | jheppub v1.1227 + JHEP.bst (SISSA, nachgeladen) |
+| Journal | Classical and Quantum Gravity | Paper/Letter, anonymisiert | IOP iopjournal 2024 (nachgeladen) |
+| Journal | General Relativity and Gravitation | 1/2 Spalten | Springer Nature sn-jnl (nachgeladen) |
+| Journal | European Physical Journal C | zweispaltig (iicol) / einspaltig | Springer Nature sn-jnl (nachgeladen) |
 | Schule | Lernskript | farbige Kästen, [E]-Ergänzungen, 1/2 Spalten | KOMA-Script + tcolorbox |
 | Schule | Vorlesungsmitschrift | breiter Rand für Randnotizen, Kopfzeile mit Fach/Dozent/Datum | KOMA-Script |
 | Schule | Übungsblatt | Aufgaben nummeriert, Lösungen ein-/ausblendbar | KOMA-Script + tcolorbox |
@@ -67,6 +70,8 @@ Der Assistent zeigt die Wortzahl des Abstracts und die Grenze des Journals an. `
 | RMP | 50 000 Wörter | journals.aps.org/rmp/authors |
 | arXiv | Abstract ≤ 1920 Zeichen, nur ASCII | info.arxiv.org/help/prep.html |
 | JMP, PLB | Abstract etwa 250 Wörter (Richtwert, nicht offiziell bestätigt) | Autorenhinweise der Verlage |
+| CQG | Abstract „normally not more than 300 words“ (Richtwert) | offizielles IOP-Template |
+| EPJC | Abstract 150–250 Wörter (Richtwert) | ältere EPJ-Autorenhinweise |
 
 So zählt die APS-Längenrechnung:
 - Text, dazu 16 Wörter pro Gleichungszeile.

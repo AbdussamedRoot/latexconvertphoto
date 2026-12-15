@@ -140,6 +140,48 @@
   "fehler": []
  },
  {
+  "vorlage": "jhep",
+  "variante": "standard",
+  "ok": true,
+  "seiten": 4,
+  "fehler": []
+ },
+ {
+  "vorlage": "cqg",
+  "variante": "paper",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "cqg",
+  "variante": "letter",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "grg",
+  "variante": "standard",
+  "ok": true,
+  "seiten": 3,
+  "fehler": []
+ },
+ {
+  "vorlage": "epjc",
+  "variante": "zweispaltig",
+  "ok": true,
+  "seiten": 2,
+  "fehler": []
+ },
+ {
+  "vorlage": "epjc",
+  "variante": "einspaltig",
+  "ok": true,
+  "seiten": 3,
+  "fehler": []
+ },
+ {
   "vorlage": "plb",
   "variante": "preprint",
   "ok": true,

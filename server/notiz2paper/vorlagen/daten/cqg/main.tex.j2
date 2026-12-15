@@ -1,0 +1,56 @@
+((= Notiz2Paper: Classical and Quantum Gravity mit der offiziellen IOP-Klasse iopjournal =))
+\documentclass((* if opt.anonym *))[anonymous]((* endif *)){iopjournal}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+((* include "befehle.tex.j2" *))
+
+\begin{document}
+\articletype{((( {'paper': 'Paper', 'letter': 'Letter'}[opt.artikeltyp] )))}
+\title{((( m.titel|tex )))}
+\author{((* for a in m.autoren *))((( a.name|tex )))$^{((* for i in a.affiliationen *))((( i + 1 )))((* if not loop.last *)),((* endif *))((* endfor *))((* if a.korrespondierend *))((( ',' if a.affiliationen else '' )))*((* endif *))}$((* if a.orcid *))\orcid{((( a.orcid )))}((* endif *))((* if not loop.last *))((( ' and ' if loop.revindex == 2 else ', ' )))((* endif *))((* endfor *))}
+((* for aff in m.affiliationen *))
+\affil{$^{((( loop.index )))}$((( aff|tex )))}
+((* endfor *))
+((* if m.autoren|selectattr('korrespondierend')|list *))
+\affil{$^*$Author to whom any correspondence should be addressed.}
+((* endif *))
+((* for a in m.autoren if a.email *))
+\email{((( a.email|tex )))}
+((* endfor *))
+((* if m.schluesselwoerter *))
+\keywords{((( m.schluesselwoerter|map('tex')|join(', ') )))}
+((* endif *))
+
+\begin{abstract}
+((( m.abstract|tex )))
+\end{abstract}
+
+((( koerper )))
+((* if m.danksagung *))
+
+\ack{((( m.danksagung|tex )))}
+((* endif *))
+((* if m.foerderung *))
+
+\funding{((( m.foerderung|tex )))}
+((* endif *))
+((* if m.datenverfuegbarkeit *))
+
+\data{((( m.datenverfuegbarkeit|tex )))}
+((* endif *))
+((* if m.ki_erklaerung *))
+
+\section*{Use of AI tools}
+((( m.ki_erklaerung|tex )))
+((* endif *))
+((* if anhang *))
+
+\appendix
+((( anhang )))
+((* endif *))
+((* if literatur *))
+
+\bibliographystyle{iopart-num}
+\bibliography{literatur}
+((* endif *))
+\end{document}

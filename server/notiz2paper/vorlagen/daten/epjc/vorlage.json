@@ -1,0 +1,90 @@
+{
+ "id": "epjc",
+ "name": "European Physical Journal C (Springer)",
+ "kategorie": "journal",
+ "rang": 55,
+ "beschreibung": "Offizielle Springer-Nature-Klasse sn-jnl, zweispaltig wie im Journal (Option iicol).",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "en",
+ "engine": "pdflatex",
+ "klassen": [
+  "sn-jnl"
+ ],
+ "optionen": {
+  "spalten": {
+   "name": "Spalten",
+   "werte": [
+    1,
+    2
+   ],
+   "standard": 2
+  },
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "en"
+   ],
+   "standard": "en",
+   "namen": {
+    "en": "Englisch"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "zweispaltig",
+   "name": "Eur. Phys. J. C · zweispaltig",
+   "optionen": {
+    "spalten": 2
+   }
+  },
+  {
+   "id": "einspaltig",
+   "name": "Eur. Phys. J. C · einspaltig",
+   "optionen": {
+    "spalten": 1
+   }
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren",
+   "affiliationen",
+   "abstract"
+  ],
+  "optional": [
+   "schluesselwoerter",
+   "danksagung",
+   "foerderung",
+   "datenverfuegbarkeit",
+   "ki_erklaerung"
+  ],
+  "autor": [
+   "name",
+   "email",
+   "orcid",
+   "affiliationen",
+   "korrespondierend"
+  ]
+ },
+ "limits": {
+  "abstract_woerter": 250,
+  "richtwert": true
+ },
+ "hinweise": [
+  "EPJ C: Abstract etwa 150–250 Wörter (ältere EPJ-Autorenhinweise)."
+ ],
+ "quellen": [
+  "https://link.springer.com/journal/10052/submission-guidelines"
+ ]
+}

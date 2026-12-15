@@ -1,0 +1,55 @@
+((= Notiz2Paper: JHEP mit der offiziellen Stildatei jheppub (SISSA) =))
+\documentclass[a4paper,11pt]{article}
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+((* include "befehle.tex.j2" *))
+
+\title{((( m.titel|tex )))}
+((* for a in m.autoren *))
+\author[((* for i in a.affiliationen *))((( 'abcdefghijklmnopqrstuvwxyz'[i] )))((* if not loop.last *)),((* endif *))((* else *))a((* endfor *))]{((( a.name|tex )))((* if a.korrespondierend and m.autoren|length > 1 *))\note{Corresponding author.}((* endif *))}
+((* endfor *))
+((* for aff in m.affiliationen *))
+\affiliation[((( 'abcdefghijklmnopqrstuvwxyz'[loop.index0] )))]{((( aff|tex )))}
+((* endfor *))
+((* for a in m.autoren if a.email *))
+\emailAdd{((( a.email|tex )))}
+((* endfor *))
+\abstract{((( m.abstract|tex )))}
+((* if m.schluesselwoerter *))
+\keywords{((( m.schluesselwoerter|map('tex')|join(', ') )))}
+((* endif *))
+
+\begin{document}
+\maketitle
+\flushbottom
+
+((( koerper )))
+((* if m.danksagung or m.foerderung *))
+
+\acknowledgments
+((( m.danksagung|tex )))((* if m.foerderung *)) ((( m.foerderung|tex )))((* endif *))
+((* endif *))
+((* if m.datenverfuegbarkeit *))
+
+\section*{Data availability}
+((( m.datenverfuegbarkeit|tex )))
+((* endif *))
+((* if m.ki_erklaerung *))
+
+\section*{Use of AI tools}
+((( m.ki_erklaerung|tex )))
+((* endif *))
+((* if anhang *))
+
+\appendix
+((( anhang )))
+((* endif *))
+((* if literatur *))
+
+\bibliographystyle{JHEP}
+\bibliography{literatur}
+((* endif *))
+\end{document}

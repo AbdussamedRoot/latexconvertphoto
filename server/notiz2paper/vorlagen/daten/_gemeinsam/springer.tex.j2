@@ -1,0 +1,58 @@
+\documentclass[pdflatex,sn-mathphys-num((* if zweispaltig *)),iicol((* endif *))]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage[title]{appendix}
+((* include "befehle.tex.j2" *))
+\raggedbottom
+
+\begin{document}
+\title[((( (m.kurztitel or m.titel)|tex )))]{((( m.titel|tex )))}
+((* for a in m.autoren *))
+((* set vn, nn = a.teile() *))
+\author((* if a.korrespondierend *))*((* endif *))[((* for i in a.affiliationen *))((( i + 1 )))((* if not loop.last *)),((* endif *))((* else *))1((* endfor *))]{\fnm{((( vn|tex )))} \sur{((( nn|tex )))}}((* if a.email *))\email{((( a.email|tex )))}((* endif *))
+((* endfor *))
+((* for aff in m.affiliationen *))
+\affil[((( loop.index )))]{\orgname{((( aff|tex )))}}
+((* endfor *))
+
+\abstract{((( m.abstract|tex )))}
+((* if m.schluesselwoerter *))
+\keywords{((( m.schluesselwoerter|map('tex')|join(', ') )))}
+((* endif *))
+\maketitle
+
+((( koerper )))
+
+\backmatter
+((* if m.danksagung *))
+
+\bmhead{Acknowledgements}
+((( m.danksagung|tex )))
+((* endif *))
+((* if m.foerderung or m.datenverfuegbarkeit or m.ki_erklaerung *))
+
+\section*{Declarations}
+\begin{itemize}
+((* if m.foerderung *))
+\item \textbf{Funding:} ((( m.foerderung|tex )))
+((* endif *))
+((* if m.datenverfuegbarkeit *))
+\item \textbf{Data availability:} ((( m.datenverfuegbarkeit|tex )))
+((* endif *))
+((* if m.ki_erklaerung *))
+\item \textbf{Use of AI tools:} ((( m.ki_erklaerung|tex )))
+((* endif *))
+\end{itemize}
+((* endif *))
+((* if anhang *))
+
+\begin{appendices}
+((( anhang )))
+\end{appendices}
+((* endif *))
+((* if literatur *))
+
+\bibliography{literatur}
+((* endif *))
+\end{document}

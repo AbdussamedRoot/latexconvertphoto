@@ -1,0 +1,70 @@
+{
+ "id": "jhep",
+ "name": "Journal of High Energy Physics (JHEP)",
+ "kategorie": "journal",
+ "rang": 30,
+ "beschreibung": "Offizielle Stildatei jheppub von SISSA, mit JHEP.bst für die Literatur.",
+ "stil": "artikel",
+ "beispiel": "artikel",
+ "beispiel_sprache": "en",
+ "engine": "pdflatex",
+ "klassen": [
+  "jheppub"
+ ],
+ "optionen": {
+  "sprache": {
+   "name": "Sprache",
+   "werte": [
+    "en"
+   ],
+   "standard": "en",
+   "namen": {
+    "en": "Englisch"
+   }
+  },
+  "nummerieren": {
+   "name": "Gleichungen nummerieren",
+   "werte": [
+    true,
+    false
+   ],
+   "standard": true
+  }
+ },
+ "varianten": [
+  {
+   "id": "standard",
+   "name": "JHEP",
+   "optionen": {}
+  }
+ ],
+ "felder": {
+  "pflicht": [
+   "titel",
+   "autoren",
+   "affiliationen",
+   "abstract"
+  ],
+  "optional": [
+   "schluesselwoerter",
+   "danksagung",
+   "foerderung",
+   "datenverfuegbarkeit",
+   "ki_erklaerung"
+  ],
+  "autor": [
+   "name",
+   "email",
+   "orcid",
+   "affiliationen",
+   "korrespondierend"
+  ]
+ },
+ "limits": {},
+ "hinweise": [
+  "JHEP nennt keine feste Längengrenze."
+ ],
+ "quellen": [
+  "https://jhep.sissa.it/jhep/help/JHEP_TeXclass.jsp"
+ ]
+}
