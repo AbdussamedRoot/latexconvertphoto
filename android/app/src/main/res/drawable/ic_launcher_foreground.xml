@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Blatt -->
+    <path android:fillColor="#FFFFFF" android:pathData="M34,26 L66,26 L76,36 L76,82 L34,82 Z" />
+    <path android:fillColor="#D6E4F5" android:pathData="M66,26 L66,36 L76,36 Z" />
+    <!-- Nabla-Zeichen -->
+    <path android:fillColor="#1F4E79" android:pathData="M42,44 L68,44 L55,70 Z M47,47 L55,64 L63,47 Z" />
+    <!-- Linien -->
+    <path android:fillColor="#2E75B6" android:pathData="M40,74 L70,74 L70,76.5 L40,76.5 Z" />
+</vector>
